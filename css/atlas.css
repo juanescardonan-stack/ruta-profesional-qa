@@ -72,7 +72,7 @@ small {font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
 .summary {margin-bottom:24px}
 .summary b {white-space:nowrap}
 dialog {width:min(92%,460px);padding:0;background:#0c1023;color:white;border:1px solid #cadbff40;border-radius:30px;text-align:center}
-dialog[open] {animation:arrival .35s ease-out}
+html:not(.still) dialog[open] {animation:arrival .35s ease-out}
 @keyframes arrival {from {transform:translateY(18px) scale(.95);opacity:0}}
 dialog::backdrop {background:#010313a8;backdrop-filter:blur(10px)}
 #close {position:absolute;right:16px;top:16px;z-index:2}
@@ -167,7 +167,7 @@ nav a[aria-current]:after {background:var(--signal);box-shadow:0 0 12px #e6ff007
     linear-gradient(#ff007b,#ff007b) 6% 33%/8% 2%,linear-gradient(#00ffed,#00ffed) 95% 68%/16% 3%,
     linear-gradient(var(--tint),var(--tint)) 100% 73%/7% 2%;
   background-repeat:no-repeat;opacity:.88}
-.planet:is(:hover,:focus-visible) img {animation:signal .42s steps(1) 1}
+html:not(.still) .planet:is(:hover,:focus-visible) img {animation:signal .42s steps(1) 1}
 @keyframes signal {
   20% {transform:translateX(-3px);filter:drop-shadow(7px 0 #fa0075)}
   45% {transform:translateX(2px);filter:drop-shadow(-6px 0 #00ffff)}
