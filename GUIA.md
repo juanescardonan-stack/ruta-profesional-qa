@@ -14,6 +14,10 @@ En `ia.html` encontrarás la ruta general de inteligencia artificial y un labora
 
 En `devops.html` puedes seguir 18 prácticas de DevOps, Cloud y SRE. El progreso se guarda en `ruta-devops-v1`. Desde el simulador cambia el porcentaje de tráfico, la tasa de error de la versión candidata y el objetivo de éxito. Restaurar el ejemplo conserva tus lecturas.
 
+En `ciberseguridad.html` hay cuatro niveles de seis lecturas. El simulador de presupuesto muestra cómo cambia una puntuación ficticia de riesgo al combinar controles. El ensayo de recuperación compara la antigüedad del respaldo y el tiempo de recuperación con objetivos independientes. Las lecturas se guardan en `ruta-ciberseguridad-v1` y las credenciales en `ruta-ciberseguridad-certificados-v1`. Reiniciar las lecturas conserva las credenciales.
+
+En una pantalla pequeña, toca el nombre de la ruta en el encabezado para cambiar de sección.
+
 ## 2. Cómo funciona la ruta profesional QA
 
 - Pasa el cursor por cada certificación de la rueda para resaltarla y ver su código, versión y estado.
@@ -36,11 +40,13 @@ Ruta Profesional QA/
 ├── ia.html
 ├── ia-qa.html
 ├── devops.html
+├── ciberseguridad.html
 ├── GUIA.md
 ├── css/
 │   ├── rutas.css
 │   ├── ia.css
 │   ├── devops.css
+│   ├── ciberseguridad.css
 │   ├── sistemas.css
 │   └── styles.css
 ├── js/
@@ -50,6 +56,10 @@ Ruta Profesional QA/
 │   ├── motion.js
 │   ├── circuito.js
 │   ├── curso.js
+│   ├── rutas.js
+│   ├── lecturas-ciberseguridad.js
+│   ├── ciberseguridad.js
+│   ├── escudo.js
 │   ├── lecturas-devops.js
 │   ├── despliegue.js
 │   ├── infra.js
@@ -74,6 +84,7 @@ Ruta Profesional QA/
     ├── ia.pdf
     ├── ia-qa.pdf
     ├── devops.pdf
+    ├── ciberseguridad.pdf
     ├── foundation/
     ├── core-advanced/
     ├── core-expert/

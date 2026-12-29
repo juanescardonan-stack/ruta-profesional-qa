@@ -1,4 +1,4 @@
-# Ruta Profesional QA, Diseño de sistemas, Inteligencia artificial y DevOps
+# Rutas de aprendizaje en tecnología
 
 Ruta profesional interactiva basada en el portafolio oficial de certificaciones ISTQB,
 con rueda SVG navegable, checklist persistente y acceso directo a los syllabi oficiales.
@@ -9,9 +9,11 @@ con rueda SVG navegable, checklist persistente y acceso directo a los syllabi of
 
 [DevOps, Cloud y SRE](devops.html) sigue la evolución de una API de pedidos. Incluye un [cuaderno de 18 prácticas](pdfs/devops.pdf) y un simulador de despliegue canario con presupuesto de error. El laboratorio usa datos ficticios y funciona sin una cuenta de nube.
 
+[Ciberseguridad](ciberseguridad.html) incluye un [cuaderno de 24 prácticas](pdfs/ciberseguridad.pdf), dos laboratorios con datos ficticios y un registro opcional de certificaciones. Cada uno de los cuatro niveles enciende un anillo del escudo.
+
 ## Sitio publicado
 
-[Ruta Profesional QA](https://juanescardonan-stack.github.io/ruta-profesional-qa/) · [Diseño de sistemas](https://juanescardonan-stack.github.io/ruta-profesional-qa/sistemas.html) · [Inteligencia artificial](https://juanescardonan-stack.github.io/ruta-profesional-qa/ia.html) · [DevOps](https://juanescardonan-stack.github.io/ruta-profesional-qa/devops.html)
+[Ruta Profesional QA](https://juanescardonan-stack.github.io/ruta-profesional-qa/) · [Diseño de sistemas](https://juanescardonan-stack.github.io/ruta-profesional-qa/sistemas.html) · [Inteligencia artificial](https://juanescardonan-stack.github.io/ruta-profesional-qa/ia.html) · [DevOps](https://juanescardonan-stack.github.io/ruta-profesional-qa/devops.html) · [Ciberseguridad](https://juanescardonan-stack.github.io/ruta-profesional-qa/ciberseguridad.html)
 
 ## Cómo funciona
 
@@ -21,8 +23,8 @@ con rueda SVG navegable, checklist persistente y acceso directo a los syllabi of
 - `js/motion.js` controla las ondas, la pausa y las animaciones del checklist. Respeta la preferencia de movimiento reducido y suspende el dibujo cuando la portada sale de la vista.
 - El progreso del checklist se guarda con `localStorage`, por navegador y dispositivo.
 - Modo claro y oscuro con interruptor en el encabezado. La preferencia se guarda en `localStorage` (clave `ruta-profesional-qa-theme-v1`) y, si no hay elección, sigue la configuración del sistema.
-- Los syllabi de QA se abren en `istqb.org`. Se incluyen cuatro cuadernos propios en `pdfs/`.
-- `js/curso.js` controla el recorrido de las lecturas y separa el progreso por ruta. Los catálogos son `js/lecturas.js`, `js/lecturas-ia.js`, `js/lecturas-qa-ia.js` y `js/lecturas-devops.js`. El orden de los ejercicios debe coincidir con las páginas de cada cuaderno.
+- Los syllabi de QA se abren en `istqb.org`. Se incluyen cinco cuadernos propios en `pdfs/`.
+- `js/curso.js` controla el recorrido de las lecturas y separa el progreso por ruta. El orden de los ejercicios de cada catálogo `js/lecturas*.js` debe coincidir con las páginas de su cuaderno.
 
 ## Documentación
 

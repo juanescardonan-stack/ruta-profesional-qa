@@ -5,6 +5,7 @@
     sistemas: ["Diseño de sistemas", window.rutaSistemas, ["Fundamentos", "Escalabilidad", "Sistemas distribuidos"]],
     ia: ["Inteligencia artificial", window.rutaIA, ["Fundamentos", "Modelos y aprendizaje", "Aplicaciones y MLOps"]],
     "ia-qa": ["IA aplicada a QA", window.rutaIA, ["Fundamentos de ML", "Modelos de lenguaje", "Agentes y MLOps"]],
+    ciberseguridad: ["Ciberseguridad", window.rutaCiberseguridad, ["Fundamentos", "Aplicaciones", "Operación segura", "Gobierno y continuidad"]],
     devops: ["DevOps, Cloud y SRE", window.rutaDevOps, ["Código y contenedores", "Nube y despliegues", "Fiabilidad y costes"]]
   };
   const slug = document.body.dataset.course;
@@ -12,7 +13,15 @@
   const pdf = `pdfs/${slug}.pdf`;
   const key = `ruta-${slug}-v1`;
   const stages = ["Básico", "Intermedio", "Avanzado"];
-  const perLevel = 6;
+  if (names.length === 4) stages.push("Gestión");
+  const lastLevel = names.length - 1;
+  const perLevel = items.length / names.length;
+  if (!$("#levels").children.length) {
+    $("#levels").innerHTML = stages.map((stage, i) => {
+      const dots = Array.from({length: perLevel}, (_, j) => `<i id="tile-${i * perLevel + j}"></i>`).join("");
+      return `<a href="#ruta" data-level="${i}">${stage}<span class="amount"></span><span class="lights" aria-hidden="true">${dots}</span></a>`;
+    }).join("");
+  }
   const num = n => String(n).padStart(2, "0");
   const group = i => Math.floor(i / perLevel);
   const storageWarning = () => {
@@ -44,6 +53,8 @@
       <div class="topic"><h3><a target="_blank" rel="noopener" href="${pdf}#page=${i+1}">${item.title}</a></h3>
       <p>${item.question}</p>
       <details><summary>Ver ejercicio</summary><p>${item.task}</p>
+      ${item.id === "riesgo" ? '<a href="#presupuesto">Distribuir el presupuesto ↓</a>' : ""}
+      ${item.id === "continuidad" ? '<a href="#ensayo">Ensayar la recuperación ↓</a>' : ""}
       ${["canario","slo"].includes(item.id) ? '<a href="#laboratorio">Simular un despliegue ↓</a>' : ""}
       ${item.id === "regresion" ? '<a href="#laboratorio">Explorar la recta de regresión ↓</a>' : ""}
       ${item.id === "metricas" ? '<a href="#laboratorio">Probar el simulador de alertas ↓</a>' : ""}
@@ -79,9 +90,9 @@
     $("#resume").textContent = !done.size ? "Empezar la ruta ↓" :
       pending() < 0 ? "Repasar la ruta ↓" : "Continuar · " + num(pending()+1) + " ↓";
     $("#resume").href = "#" + items[Math.max(0, pending())].id;
-    $("#next").textContent = level < 2 ? "Siguiente nivel · " + names[level+1] + " →" :
+    $("#next").textContent = level < lastLevel ? "Siguiente nivel · " + names[level+1] + " →" :
       pending() >= 0 ? "Ir a la primera pendiente →" : "Ruta completa · Volver arriba ↑";
-    $("#next").href = level < 2 ? "#ruta" : pending() >= 0 ? $("#resume").hash : "#top";
+    $("#next").href = level < lastLevel ? "#ruta" : pending() >= 0 ? $("#resume").hash : "#top";
   }
 
   function select(k) {
@@ -103,7 +114,7 @@
   $("#next").onclick = event => {
     event.preventDefault();
     const destination = event.currentTarget.hash;
-    if (level < 2) select(level + 1);
+    if (level < lastLevel) select(level + 1);
     else if (pending() >= 0) select(group(pending()));
     if (destination !== location.hash) location.hash = destination;
     else if (fromHash() >= 0) followHash();
@@ -125,7 +136,7 @@
     notice.hidden = !completed;
     clearTimeout(feedback);
     if (completed) {
-      notice.textContent = pending() < 0 ? "¡Ruta completada! · 18 de 18" : "✓ Nivel completado · " + stages[group(i)];
+      notice.textContent = pending() < 0 ? `¡Ruta completada! · ${items.length} de ${items.length}` : "✓ Nivel completado · " + stages[group(i)];
       feedback = setTimeout(() => { notice.hidden = true; }, 2700);
     }
     if (event.target.checked && !document.documentElement.classList.contains("still")) {

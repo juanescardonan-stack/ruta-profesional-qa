@@ -1,5 +1,7 @@
 # Acceso a PDFs
 
+El cuaderno `ciberseguridad.pdf` incluye 24 ejercicios, sus soluciones y enlaces a las fuentes. Las prácticas 6 y 22 se complementan con los laboratorios de presupuesto y recuperación.
+
 El cuaderno `devops.pdf` incluye 18 ejercicios de DevOps, Cloud y SRE. Las lecturas 12 y 15 se complementan con el simulador de `../devops.html#laboratorio`.
 
 La ruta de QA abre sus syllabi directamente en `https://istqb.org/`. El archivo `sistemas.pdf` es un cuaderno propio de 18 páginas para la ruta de Diseño de sistemas. Los libros y las publicaciones externas permanecen en sus sitios de origen.

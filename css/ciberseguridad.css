@@ -1,0 +1,119 @@
+.systems.cyber {
+  --ink:#2b131c;
+  --ink-soft:#694e59;
+  --surface:#fffdfd;
+  --line:#ebd7dd;
+  --wash:#ffe7ed;
+  --warm:#a01036;
+  --accent:#ff7593;
+  --route-accent:#ff5476;
+  background:#faf6f7;
+}
+[data-theme="dark"] .systems.cyber {
+  --ink:#fff4f5;
+  --ink-soft:#e1bec6;
+  --surface:#26141b;
+  --line:#51313c;
+  --warm:#ff98af;
+  --wash:#451c2b;
+  background:#140e13;
+}
+.cyber .site-header {
+  background:radial-gradient(ellipse 45% 75% at 74% 46%,#80132ca1,transparent),
+    radial-gradient(ellipse at 13% 128%,#67132d88,transparent 45%),#0e090f;
+}
+.cyber .intro { padding:24px 0 40px; }
+.cyber h1 { color:#f9f5fc; font-size:clamp(4rem,7.35vw,6.7rem); }
+.cyber .intro em {display:block;width:fit-content;padding-bottom:.24em;margin-bottom:-.1em;background-image:linear-gradient(110deg,#ff416e,#ff6b7d 60%,#ffb2a4);}
+.cyber .tag,.cyber .meter,.cyber figcaption { color:#ffacbb; }
+.cyber .summary { color:#e8d6dd; }
+.cyber .actions a {background:#2e141c; border-color:#ff99ad55;}
+.cyber .actions a:first-child,.cyber #next {background:linear-gradient(110deg,#ffd9db,#ff778c);color:#290a14;}
+.cyber .actions a:hover,.cyber #next:hover {box-shadow:0 8px 32px #ff4c723d;}
+.shortcuts {display:flex;gap:22px;flex-wrap:wrap;}
+.shortcuts a {display:inline-block;margin:20px 0 0;font-size:.95rem;color:#ffb3be;text-underline-offset:4px;}
+.cyber progress {background:#59303c;}
+.cyber progress::-webkit-progress-bar {background:#59303c;}
+.cyber progress::-webkit-progress-value {background:var(--accent);}
+.cyber progress::-moz-progress-bar {background:var(--accent);}
+#shield {display:block;width:100%;aspect-ratio:1.42;touch-action:pan-y pinch-zoom;}
+.cyber #levels {display:flex;gap:10px;justify-content:center;margin:6px 0 12px;}
+.cyber #levels a {padding:10px 14px;border:1px solid #ffc0ce44;border-radius:15px;text-decoration:none;background:#ff8ca00c;font-size:.85rem;font-weight:650;transition:transform .25s,background .25s;}
+.cyber #levels a:is(:hover,:focus-visible,.complete) {background:#ff4f8025;transform:translateY(-3px);}
+.cyber .amount {margin-left:9px;font-size:.8rem;color:#ffbaca;white-space:nowrap;}
+.lights {display:flex;gap:5px;margin-top:8px;}
+.lights i {height:4px;flex:1;border-radius:4px;background:#67323f;}
+.lights .lit,.lights .current {background:#ffa6b8;box-shadow:0 0 8px #ff305e;}
+.lights .current {animation:transmit 1.8s infinite;}
+@keyframes transmit {50% {opacity:.25}}
+.cyber article input:checked + span {background:#ac123d;animation-name:ruby-flash;}
+@keyframes ruby-flash {50% {box-shadow:0 0 0 10px #ec285233;scale:1.1}}
+.cyber article label i {background:#ff2553;}
+.cyber article label i:nth-child(even) {background:#f69da7;}
+.cyber .milestone {background:#430f1d;color:#fff4f4;border-color:#ff8b9a;box-shadow:0 5px 22px #ca21504d;}
+.cyber #switcher {grid-template-columns:repeat(4,minmax(0,1fr));}
+.cyber #switcher button {padding:18px;}
+.cyber #switcher b {font-size:1.09rem;}
+.practice {padding:clamp(18px,3vw,40px);margin-bottom:24px;scroll-margin-top:16px;border:1px solid var(--line);border-radius:24px;background:var(--surface);}
+.practice h2 {font-size:clamp(1.7rem,3vw,2.65rem);}
+.practice > p {max-width:810px;color:var(--ink-soft);}
+.cyber .practice .tag,.practice a {color:var(--warm);text-underline-offset:4px;}
+.experiment {display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:25px 0;}
+.report {border-radius:18px;padding:clamp(16px,2vw,28px);background:var(--wash);border:1px solid var(--line);}
+.report strong {font-size:1.24rem;letter-spacing:-.025em;}
+#scores > div {margin:15px 0;}
+#scores span,.inputs label {display:flex;justify-content:space-between;gap:8px;}
+.gauge {background:var(--surface);height:9px;border-radius:8px;overflow:hidden;margin-top:6px;}
+.gauge i {display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#bc1244,#fc5872);transition:width .35s;}
+#controls {min-width:0;margin:0;padding:0;border:0;}
+#controls label {display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;}
+#controls label:has(input:disabled) {opacity:.6;cursor:default;}
+#controls small {display:block;color:var(--ink-soft);}
+#controls b {white-space:nowrap;margin-left:auto;color:var(--warm);}
+.practice input {accent-color:var(--warm);cursor:pointer;}
+.practice input[type=checkbox] {width:21px;height:21px;flex:none;}
+.inputs input {display:block;width:100%;height:35px;margin:4px 0 14px;}
+.inputs output {font-weight:700;white-space:nowrap;}
+.policy {font-size:.9rem;}
+#clear {border:1px solid var(--warm);border-radius:12px;background:var(--surface);padding:10px 14px;color:var(--warm);}
+#clear:disabled {opacity:.55;cursor:default;}
+.credentials {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0;}
+.credentials > div {display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--wash);}
+.credentials label {display:flex;align-items:center;gap:6px;font-weight:650;cursor:pointer;}
+.credentials span {font-size:.92rem;color:var(--ink-soft);}
+.credentials a {margin-top:auto;}
+@media(min-width:761px) and (max-width:1190px){
+  .cyber #levels a {flex:1;padding:10px 4px;text-align:center;}
+  .cyber .amount {display:block;margin:0;}
+}
+@media(max-width:1050px){
+  .credentials {grid-template-columns:1fr 1fr;}
+  .cyber #switcher {grid-template-columns:1fr 1fr;}
+  .cyber #switcher span {position:absolute;top:18px;right:16px;}
+}
+@media(max-width:930px){
+  .cyber .intro {padding:38px 0 32px;}
+  .cyber .shortcuts {justify-content:center;}
+  .cyber h1 em {margin-inline:auto;}
+  .cyber .site-header {background:radial-gradient(ellipse at 50% 67%,#661327,transparent 48%),#10090f;}
+}
+@media(max-width:760px){
+  .experiment {grid-template-columns:1fr;gap:18px;}
+  .cyber #switcher button {padding:14px 10px;text-align:left;}
+  .cyber #switcher small {display:inline;}
+  .cyber #switcher span {position:static;float:right;}
+  .cyber #switcher b {display:none;}
+  .cyber #levels {gap:5px;}
+  .cyber #levels a {padding:9px 3px;flex:1;min-width:0;font-size:clamp(.68rem,2.8vw,.86rem);}
+  .cyber .amount {display:block;margin:0;}
+  .cyber .lights {gap:3px;}
+}
+@media(max-width:540px){
+  .credentials {grid-template-columns:1fr;}
+  .cyber h1 {font-size:clamp(3.15rem,15vw,5rem);}
+  .cyber .shortcuts {gap:13px;}
+  .cyber .shortcuts a {font-size:.83rem;}
+  #shield {aspect-ratio:1.14;}
+  .cyber #switcher button {padding:12px 8px;}
+  .cyber #switcher span {font-size:.76rem;}
+}

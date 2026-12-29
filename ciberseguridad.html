@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende ciberseguridad con 24 prácticas, un cuaderno en español, laboratorios de riesgo y continuidad, y enlaces oficiales a certificaciones.">
+    <meta name="theme-color" content="#10090f">
+    <title>Ciberseguridad · Ruta de aprendizaje</title>
+    <script>
+      // Aplica el tema antes del primer pintado para evitar el destello del tema claro.
+      (function () {
+        var KEY = "ruta-profesional-qa-theme-v1";
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (error) { /* almacenamiento bloqueado */ }
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/rutas.css?v=5">
+    <link rel="stylesheet" href="css/sistemas.css">
+    <link rel="stylesheet" href="css/ciberseguridad.css">
+  </head>
+  <body data-course="ciberseguridad" class="systems cyber">
+    <a class="skip-link" href="#ruta">Saltar a las lecturas</a>
+
+    <header class="site-header">
+
+      <div class="header-inner">
+        <div class="source-bar">
+          <nav class="routes" aria-label="Rutas de aprendizaje">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 23L18 32L33 23" stroke="#ff234e"/>
+              <path d="M3 17L18 26L33 17" stroke="#ff7280"/>
+              <path d="M3 11L18 20L33 11L18 3Z" stroke="#ffe2e5"/>
+            </svg>
+            <a href="index.html">Ruta Profesional QA</a>
+            <a href="sistemas.html">Diseño de sistemas</a>
+            <a href="ia.html">Inteligencia artificial</a>
+            <a href="devops.html">DevOps</a>
+            <a href="ciberseguridad.html" aria-current="page">Ciberseguridad</a>
+          </nav>
+          <div class="source-bar__meta">
+            <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
+              <span class="theme-toggle__track" aria-hidden="true">
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                </svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                </svg>
+                <span class="theme-toggle__thumb"></span>
+              </span>
+              <span class="theme-toggle__text">Modo oscuro</span>
+            </button>
+            <button class="motion-toggle" type="button" aria-label="Pausar animaciones" title="Pausar animaciones" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/>
+                <path class="play" d="M4 1l10 7-10 7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="intro">
+          <div>
+            <p class="tag">Cuatro niveles · 24 lecturas</p>
+            <h1>Ciber<em>seguridad.</em></h1>
+            <p class="summary">Protege una tienda digital desde el primer acceso hasta la recuperación tras un incidente. Aprende a decidir qué proteger, cómo hacerlo y cómo comprobar que funciona.</p>
+            <div class="actions">
+              <a id="resume" href="#ruta">Empezar la ruta ↓</a>
+              <a href="pdfs/ciberseguridad.pdf" target="_blank" rel="noopener">Cuaderno PDF ↗</a>
+            </div>
+            <div class="shortcuts"><a href="#presupuesto">Laboratorios ↓</a><a href="#credenciales">Certificaciones ↓</a></div>
+            <div class="meter"><progress max="24" value="0" aria-label="Lecturas completadas"></progress><span id="count" aria-live="polite">0 de 24</span></div>
+          </div>
+          <figure>
+            <canvas id="shield" aria-hidden="true"></canvas>
+            <div id="levels" aria-label="Progreso por nivel"></div>
+            <figcaption>Elige un nivel. Al completarlo, se ilumina un anillo del escudo.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <main class="section-inner" id="ruta">
+      <div class="course-head">
+        <h2>Ruta de aprendizaje</h2>
+        <button type="button" id="reset" disabled>Reiniciar progreso</button>
+      </div>
+      <p id="storage" role="status">El avance se guarda en este navegador. Marca cada lectura cuando resuelvas el ejercicio.</p>
+      <noscript>Activa JavaScript para usar el mapa o abre el cuaderno PDF de la portada.</noscript>
+      <div id="switcher" role="group" aria-label="Elegir nivel"></div>
+      <section id="lessons" aria-label="Lecturas del nivel"></section>
+      <a href="#ruta" id="next"></a>
+      <section class="practice" id="presupuesto" aria-labelledby="risk-heading">
+        <p class="tag">Laboratorio 01 · Gestión de riesgos</p>
+        <h2 id="risk-heading">¿Qué protegerías primero?</h2>
+        <p>Dispones de 10 créditos. Elige controles para la tienda y observa qué riesgos quedan pendientes. Puedes desmarcar una medida para liberar presupuesto.</p>
+        <div class="experiment">
+          <fieldset id="controls"><legend class="visually-hidden">Controles disponibles</legend></fieldset>
+          <div class="report" aria-live="polite">
+            <strong id="balance"></strong>
+            <div id="scores"></div>
+            <p id="priority"></p>
+            <button id="clear" type="button">Empezar de nuevo</button>
+          </div>
+        </div>
+        <p class="policy">Modelo didáctico con valores ficticios. Cada riesgo parte de una puntuación de 0 a 100. Se restan los puntos de cada medida elegida. Las puntuaciones no son probabilidades.</p>
+        <a href="#riesgo">Repasar riesgo residual ↑</a>
+      </section>
+      <section class="practice" id="ensayo" aria-labelledby="recovery-heading">
+        <p class="tag">Laboratorio 02 · Continuidad del negocio</p>
+        <h2 id="recovery-heading">¿Llegas a tiempo para reabrir?</h2>
+        <p>La tienda deja de funcionar a las 10:00. Tienes 60 minutos para recuperar el servicio (RTO) y puedes perder hasta 15 minutos de cambios (RPO). Ajusta el ensayo para cumplir ambos objetivos.</p>
+        <div class="experiment">
+          <div class="inputs">
+            <label for="age">Antigüedad de la copia <output for="age"></output></label>
+            <input type="range" id="age" min="0" max="60" value="20" step="5">
+            <label for="restore">Restauración <output for="restore"></output></label>
+            <input type="range" id="restore" min="5" max="90" value="35" step="5">
+            <label for="verify">Validación de pedidos <output for="verify"></output></label>
+            <input type="range" id="verify" min="5" max="45" value="15" step="5">
+          </div>
+          <div class="report" aria-live="polite" id="result"></div>
+        </div>
+        <a href="#continuidad">Repasar RTO y RPO ↑</a>
+      </section>
+      <section class="practice" id="credenciales" aria-labelledby="cert-title">
+        <p class="tag">Itinerario opcional</p>
+        <h2 id="cert-title">Certificaciones profesionales</h2>
+        <p>Consulta los temarios y requisitos oficiales. Marca las certificaciones que ya obtuviste. Este registro es independiente de las lecturas.</p>
+        <div class="credentials">
+          <div><label><input type="checkbox" value="cc"> ISC2 · CC</label><span>Fundamentos de ciberseguridad</span><a href="https://www.isc2.org/certifications/cc/cc-certification-exam-outline" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+          <div><label><input type="checkbox" value="securityplus"> CompTIA · Security+</label><span>Operaciones y controles técnicos</span><a href="https://www.comptia.org/en-us/certifications/security/" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+          <div><label><input type="checkbox" value="cissp"> ISC2 · CISSP</label><span>Arquitectura y gestión de seguridad</span><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+          <div><label><input type="checkbox" value="cism"> ISACA · CISM</label><span>Gobierno y dirección de seguridad</span><a href="https://www.isaca.org/credentialing/cism/cism-exam-content-outline" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+        </div>
+        <p id="earned" role="status"></p>
+      </section>
+      <footer>Cuaderno propio en español · Fuentes externas en español e inglés con sus respectivas licencias. <a href="#top">Volver arriba ↑</a></footer>
+    </main>
+    <div class="milestone" role="status" hidden></div>
+    <script src="js/rutas.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/lecturas-ciberseguridad.js" defer></script>
+    <script src="js/ciberseguridad.js" defer></script>
+    <script src="js/curso.js?v=5" defer></script>
+    <script src="js/escudo.js" defer></script>
+  </body>
+</html>

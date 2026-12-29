@@ -23,7 +23,7 @@
 .source-bar .routes a:is([aria-current], :hover) { color: white; }
 .routes a:is([aria-current], :hover)::after { transform: scaleX(1); }
 .qa-source { display: block; margin-top: .65rem; font-size: .85rem; }
-@media (max-width: 1010px) {
+@media (max-width: 1170px) {
   .source-bar { gap: 10px; padding-block: 12px; }
   .routes { gap: 14px; font-size: .87rem; }
   .routes svg { display: none; }
@@ -31,15 +31,23 @@
   .theme-toggle__text { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .theme-toggle { padding-right: 4px; }
 }
-@media (max-width: 680px) {
-  .source-bar { display:grid; grid-template-columns:1.12fr 1.05fr 1.17fr .82fr; gap:4px; }
-  .routes { display:contents; }
-  .routes svg { display:block; width:30px; height:30px; grid-column:1; grid-row:1; }
-  .source-bar__meta { grid-column:2 / 5; grid-row:1; justify-self:end; }
-  .source-bar .routes a { grid-row:2; text-align:center; text-wrap:balance; line-height:1.25; font-size:clamp(.76rem,3vw,.9rem); align-self:stretch; display:grid; align-items:center; letter-spacing:-.02em; }
-  .routes a::after { bottom: 0; }
+.routes select { display:none; }
+@media (max-width: 830px) {
+  .source-bar { gap:6px; flex-wrap:wrap; }
+  .routes { min-width:0; flex:1; flex-wrap:wrap; }
+  .routes.ready { flex-wrap:nowrap; gap:9px; }
+  .routes.ready a { display:none; }
+  .routes.ready svg { display:block; flex:none; }
+  .routes select {
+    display:block; max-width:100%; min-width:0; width:215px;
+    border:1px solid #ffffff38; border-radius:12px; padding:10px 6px;
+    font:inherit; color:white; background:#ffffff0c; cursor:pointer;
+    text-overflow:ellipsis;
+  }
+  .routes option { color:#221d29; background:white; }
+  .routes select:focus-visible { outline:2px solid var(--route-accent,#67edea); }
 }
-@media (max-width: 369px) {
-  .source-bar { grid-template-columns:1.26fr .97fr 1.12fr .65fr; }
-  .source-bar .routes a { font-size:.72rem; }
+@media (max-width:440px) {
+  .routes.ready svg { display:none; }
+  .routes select {font-size:.82rem;}
 }
