@@ -1,4 +1,4 @@
-# Guía de uso — Ruta Profesional QA
+# Guía de uso de las rutas de aprendizaje
 
 ## 1. Abrir el sitio
 
@@ -10,7 +10,9 @@ La conexión a internet es necesaria para los syllabi de QA y las fuentes extern
 
 Desde la barra superior puedes cambiar a `sistemas.html`. Elige un nivel en la figura, abre la guía de cada tema y marca su número al terminar el ejercicio. El botón Continuar busca la primera lectura pendiente. Reiniciar una ruta conserva el progreso de la otra.
 
-## 2. Cómo funciona
+En `ia.html` encontrarás la ruta general de inteligencia artificial y un laboratorio para ajustar una recta de regresión. El módulo opcional `ia-qa.html` tiene otro cuaderno y un simulador de alertas. Sus lecturas se guardan con las claves independientes `ruta-ia-v1` y `ruta-ia-qa-v1`. El progreso es local a cada navegador.
+
+## 2. Cómo funciona la ruta profesional QA
 
 - Pasa el cursor por cada certificación de la rueda para resaltarla y ver su código, versión y estado.
 - Haz clic en un segmento de la rueda para abrir su syllabus.
@@ -29,9 +31,12 @@ El progreso se guarda con `localStorage` en el navegador y equipo donde abriste 
 Ruta Profesional QA/
 ├── index.html
 ├── sistemas.html
+├── ia.html
+├── ia-qa.html
 ├── GUIA.md
 ├── css/
 │   ├── rutas.css
+│   ├── ia.css
 │   ├── sistemas.css
 │   └── styles.css
 ├── js/
@@ -40,6 +45,13 @@ Ruta Profesional QA/
 │   ├── land.js
 │   ├── motion.js
 │   ├── circuito.js
+│   ├── curso.js
+│   ├── lecturas-ia.js
+│   ├── lecturas-qa-ia.js
+│   ├── niveles-ia.js
+│   ├── nudo.js
+│   ├── regresion.js
+│   ├── alertas.js
 │   ├── lecturas.js
 │   ├── sistemas.js
 │   ├── certifications.js
@@ -52,6 +64,8 @@ Ruta Profesional QA/
 └── pdfs/
     ├── README.md
     ├── sistemas.pdf
+    ├── ia.pdf
+    ├── ia-qa.pdf
     ├── foundation/
     ├── core-advanced/
     ├── core-expert/

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ruta práctica de inteligencia artificial para ingeniería de software y QA. Aprende a evaluar y desplegar un asistente de pruebas en 18 pasos.">
+    <meta name="theme-color" content="#12091d">
+    <title>IA aplicada a QA · Ruta de aprendizaje</title>
+    <script>
+      // Aplica el tema antes del primer pintado para evitar el destello del tema claro.
+      (function () {
+        var KEY = "ruta-profesional-qa-theme-v1";
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (error) { /* almacenamiento bloqueado */ }
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/rutas.css?v=3">
+    <link rel="stylesheet" href="css/sistemas.css">
+    <link rel="stylesheet" href="css/ia.css">
+  </head>
+  <body class="systems ai extra">
+    <a class="skip-link" href="#ruta">Saltar a las lecturas</a>
+
+    <header class="site-header">
+
+      <div class="header-inner">
+        <div class="source-bar">
+          <nav class="routes" aria-label="Rutas de aprendizaje">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 23L18 32L33 23" stroke="#996cff"/>
+              <path d="M3 17L18 26L33 17" stroke="#ed77ff"/>
+              <path d="M3 11L18 20L33 11L18 3Z" stroke="#ffbde4"/>
+            </svg>
+            <a href="index.html">Ruta Profesional QA</a>
+            <a href="sistemas.html">Diseño de sistemas</a>
+            <a href="ia.html" aria-current="page">Inteligencia artificial</a>
+          </nav>
+          <div class="source-bar__meta">
+            <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
+              <span class="theme-toggle__track" aria-hidden="true">
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                </svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                </svg>
+                <span class="theme-toggle__thumb"></span>
+              </span>
+              <span class="theme-toggle__text">Modo oscuro</span>
+            </button>
+            <button class="motion-toggle" type="button" aria-label="Pausar animaciones" title="Pausar animaciones" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/>
+                <path class="play" d="M4 1l10 7-10 7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="intro">
+          <div>
+            <p class="tag">Módulo opcional · 18 prácticas</p>
+            <h1>IA aplicada<br><em>a QA.</em></h1>
+            <p class="summary">Construye un asistente de pruebas. Aprende a clasificar fallos, generar casos con evidencia y evaluar el modelo antes de llevarlo a producción.</p>
+            <div class="actions">
+              <a id="resume" href="#ruta">Empezar la ruta ↓</a>
+              <a href="pdfs/ia-qa.pdf" target="_blank" rel="noopener">Cuaderno PDF ↗</a>
+            </div>
+            <a class="extra-link" href="ia.html">← Volver a Inteligencia artificial</a>
+            <div class="meter"><progress max="18" value="0" aria-label="Lecturas completadas"></progress><span id="count" aria-live="polite">0 de 18</span></div>
+          </div>
+          <figure>
+            <canvas id="knot" aria-hidden="true"></canvas>
+            <div id="levels" aria-label="Progreso por nivel"></div>
+            <figcaption>Elige un nivel. Cada lectura enciende un punto de su recorrido.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <main class="section-inner" id="ruta">
+      <div class="course-head">
+        <h2>Prácticas de IA para QA</h2>
+        <button type="button" id="reset" disabled>Reiniciar progreso</button>
+      </div>
+      <p id="storage" role="status">El avance se guarda en este navegador. Marca cada lectura cuando resuelvas el ejercicio.</p>
+      <noscript>Activa JavaScript para usar el mapa o abre el cuaderno PDF de la portada.</noscript>
+      <div id="switcher" role="group" aria-label="Elegir nivel"></div>
+      <section id="lessons" aria-label="Lecturas del nivel"></section>
+      <a href="#ruta" id="next"></a>
+      <aside id="laboratorio">
+        <p class="tag">Laboratorio interactivo · Lectura 05</p>
+        <h2>¿Qué fallos dejarías pasar?</h2>
+        <p>De 20 informes simulados, 8 son críticos. El modelo genera una alerta si la puntuación alcanza el umbral. Muévelo para comparar las falsas alarmas con los fallos que pasarían inadvertidos.</p>
+        <label for="threshold">Umbral de alerta <output id="value" for="threshold">0,70</output></label>
+        <input id="threshold" type="range" min="0" max="100" step="5" value="70">
+        <div id="samples" aria-hidden="true"></div>
+        <div id="result" aria-live="polite"></div>
+        <p><a href="#metricas">Repasar precisión y cobertura ↑</a> · <a href="pdfs/ia-qa.pdf#page=5" target="_blank" rel="noopener">Abrir el ejercicio en PDF ↗</a></p>
+      </aside>
+      <footer>Cuaderno propio en español · Fuentes externas en español e inglés con sus respectivas licencias. <a href="#top">Volver arriba ↑</a></footer>
+    </main>
+    <div class="milestone" role="status" hidden></div>
+    <script src="js/theme.js" defer></script>
+    <script src="js/lecturas-qa-ia.js" defer></script>
+    <script src="js/niveles-ia.js" defer></script>
+    <script src="js/alertas.js" defer></script>
+    <script src="js/curso.js" defer></script>
+    <script src="js/nudo.js" defer></script>
+  </body>
+</html>
