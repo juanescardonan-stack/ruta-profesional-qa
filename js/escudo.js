@@ -166,7 +166,7 @@
   canvas.addEventListener("pointermove",e=>{tx=(e.offsetX/width-.5)*1.65;ty=e.offsetY/height-.5;});
   canvas.addEventListener("pointerleave",()=>{tx=ty=0;});
   new ResizeObserver(()=>{
-    const ratio=Math.min(devicePixelRatio,2);
+    const ratio = .72; // Grano de píxel suave para la figura de la ruta.
     width=canvas.clientWidth;
     height=canvas.clientHeight;
     canvas.width=width*ratio;

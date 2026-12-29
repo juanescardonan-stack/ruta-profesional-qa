@@ -133,7 +133,7 @@
   new ResizeObserver(() => {
     width=canvas.clientWidth;
     height=canvas.clientHeight;
-    const ratio=Math.min(1.6,devicePixelRatio);
+    const ratio = .72; // Grano de píxel suave para la figura de la ruta.
     canvas.width=width*ratio;
     canvas.height=height*ratio;
     ctx.scale(ratio,ratio);

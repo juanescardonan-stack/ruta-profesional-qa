@@ -66,3 +66,7 @@
   html:not(.still) .header-inner {animation:open-route .5s ease-out}
 }
 @keyframes open-route {from {opacity:0;transform:scale(.96)}}
+
+/* Pixelar solo las figuras y conservar las etiquetas nítidas. */
+#infra, #knot, #shield { image-rendering: pixelated; }
+#stack .plate path, #career-wheel path { shape-rendering: crispEdges; }

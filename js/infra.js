@@ -157,7 +157,7 @@
   });
   canvas.addEventListener("pointerleave",()=>{targetYaw=targetTilt=0;});
   new ResizeObserver(()=>{
-    const ratio=Math.min(devicePixelRatio,1.8);
+    const ratio = .72; // Grano de píxel suave para la figura de la ruta.
     width=canvas.clientWidth;
     height=canvas.clientHeight;
     canvas.width=width*ratio;
