@@ -51,3 +51,18 @@
   .routes.ready svg { display:none; }
   .routes select {font-size:.82rem;}
 }
+@media (min-width:1171px) {
+  .routes {gap:clamp(16px,2vw,36px)}
+}
+@media (min-width:831px) and (max-width:950px) {
+  .routes {font-size:.79rem; gap:10px}
+}
+@media (max-width:830px) {
+  .routes.ready .home-link {display:block;font-size:.85rem}
+  .routes.ready svg {display:none}
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.still) .header-inner {animation:open-route .5s ease-out}
+}
+@keyframes open-route {from {opacity:0;transform:scale(.96)}}

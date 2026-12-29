@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ruta profesional interactiva basada en el portafolio oficial de certificaciones ISTQB, con checklist persistente y acceso a syllabi oficiales.">
+    <meta name="theme-color" content="#060b1c">
+    <title>Ruta Profesional QA · ISTQB</title>
+    <script>
+      // Aplica el tema antes del primer pintado para evitar el destello del tema claro.
+      (function () {
+        var KEY = "ruta-profesional-qa-theme-v1";
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (error) { /* almacenamiento bloqueado */ }
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/rutas.css?v=6">
+  </head>
+  <body>
+    <a class="skip-link" href="#checklist">Saltar al checklist</a>
+
+    <header class="site-header">
+      <canvas class="waves" aria-hidden="true"></canvas>
+      <canvas class="globe" aria-hidden="true"></canvas>
+      <div class="header-inner">
+        <div class="source-bar">
+          <nav class="routes" aria-label="Rutas de aprendizaje">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 23L18 32L33 23" stroke="#aa91ff"/>
+              <path d="M3 17L18 26L33 17" stroke="#72acff"/>
+              <path d="M3 11L18 20L33 11L18 3Z" stroke="#64f3f2"/>
+            </svg>
+            <a href="index.html" class="home-link">Inicio</a>
+            <a href="qa.html" aria-current="page">Ruta Profesional QA</a>
+            <a href="sistemas.html">Diseño de sistemas</a>
+            <a href="ia.html">Inteligencia artificial</a>
+            <a href="devops.html">DevOps</a>
+            <a href="ciberseguridad.html">Ciberseguridad</a>
+          </nav>
+          <div class="source-bar__meta">
+            <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
+              <span class="theme-toggle__track" aria-hidden="true">
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                </svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                </svg>
+                <span class="theme-toggle__thumb"></span>
+              </span>
+              <span class="theme-toggle__text">Modo oscuro</span>
+            </button>
+            <button class="motion-toggle" type="button" aria-label="Pausar animaciones" title="Pausar animaciones" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/>
+                <path class="play" d="M4 1l10 7-10 7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Mapa personal de certificaciones</p>
+            <h1>Construye tu ruta <span>paso a paso.</span></h1>
+            <p class="hero__intro">
+              Explora las certificaciones ISTQB, consulta los syllabi oficiales y marca las que ya completaste.
+            </p>
+            <nav class="hero-actions" aria-label="Accesos rápidos">
+              <a href="#rueda">Explorar rueda <span aria-hidden="true">↓</span></a>
+              <a href="#checklist"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l2 2 4-4M11 5h7M2 14l2 2 4-4M11 14h7"/></svg>Mi checklist</a>
+            </nav>
+          </div>
+
+          <aside class="progress-card" aria-label="Progreso global">
+            <div class="progress-card__top">
+              <div>
+                <p class="progress-card__label">Tu avance</p>
+                <p class="progress-card__number"><span id="completed-count">0</span> <span class="total">/ <span id="total-count">28</span></span></p>
+                <span>Completadas</span>
+              </div>
+              <div class="dial">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="56" stroke-dasharray="1 4" stroke-width="5"/>
+                  <circle cx="60" cy="60" r="46"/>
+                  <circle id="dial-fill" cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+                </svg>
+                <span id="progress-percent">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              id="overall-progress"
+              role="progressbar"
+              aria-label="Certificaciones completadas"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            ></div>
+            <p class="progress-card__hint"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 018 0v3M10 12v3"/></svg>Progreso guardado en este navegador</p>
+            <p class="visually-hidden" id="progress-live" aria-live="polite">0 de 28 certificaciones completadas.</p>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="content-section wheel-section" id="rueda" aria-labelledby="wheel-heading">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Portafolio ISTQB 2026</p>
+              <h2 id="wheel-heading">Rueda de certificaciones</h2>
+            </div>
+            <p>
+              Selecciona una certificación para abrir su PDF oficial. En el móvil puedes ampliar la rueda y deslizarla.
+              <a class="qa-source" href="https://istqb.org/what-we-do/" target="_blank" rel="noopener noreferrer">Fuente oficial ISTQB ↗</a>
+            </p>
+          </div>
+
+          <div class="wheel-card">
+            <button type="button" class="wheel-zoom button-secondary" aria-controls="career-wheel" hidden>Ampliar rueda</button>
+            <div class="wheel-stage">
+              <svg
+                id="career-wheel"
+                viewBox="0 0 1425 1265"
+                role="img"
+                aria-labelledby="wheel-svg-title wheel-svg-description"
+              >
+                <title id="wheel-svg-title">Rueda interactiva del portafolio de certificaciones ISTQB</title>
+                <desc id="wheel-svg-description">
+                  La rueda contiene Foundation en el centro, Core Advanced y Core Expert en la parte superior,
+                  Testing Specialist en la parte inferior y áreas de habilidades de apoyo y alianzas a los lados.
+                </desc>
+                <defs></defs>
+                <g id="wheel-content"></g>
+              </svg>
+              <div class="wheel-tooltip" id="wheel-tooltip" role="status" hidden></div>
+            </div>
+            <p class="wheel-caption">
+              Las certificaciones completadas se muestran en verde. Las pendientes conservan su color original.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section checklist-section" id="checklist" aria-labelledby="checklist-heading">
+        <div class="section-inner">
+          <div class="checklist-toolbar">
+            <div>
+              <p class="section-kicker">Checklist personal</p>
+              <h2 id="checklist-heading">Marca lo que ya conquistaste</h2>
+            </div>
+            <button class="button-secondary" id="reset-progress" type="button" disabled>Borrar progreso</button>
+          </div>
+
+          <p class="storage-notice" id="storage-notice" role="alert" hidden>
+            Este navegador bloqueó el almacenamiento local. Puedes usar el checklist durante esta sesión, pero no se conservará al cerrar la página.
+          </p>
+
+          <noscript>
+            <p class="storage-notice">Activa JavaScript para usar la rueda interactiva, el checklist y el guardado de progreso.</p>
+          </noscript>
+
+          <div class="certification-groups" id="certification-groups"></div>
+
+          <p class="copyright-note">
+            <strong>Sobre los PDFs:</strong> todos los syllabi se abren directamente desde <strong>istqb.org</strong> y requieren conexión a internet.
+            Los syllabi de ISTQB no se almacenan en el proyecto. Consulta <strong>GUIA.md</strong> y <strong>pdf-url-review/urls-pdfs.csv</strong>
+            para revisar las URLs oficiales y su vigencia.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div class="progress-toast" aria-hidden="true" hidden></div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Sitio personal e independiente. ISTQB® es una marca registrada de International Software Testing Qualifications Board.</p>
+        <a href="https://istqb.org/certifications/" target="_blank" rel="noopener noreferrer">Ver certificaciones oficiales ↗</a>
+      </div>
+    </footer>
+
+    <script src="js/rutas.js?v=6" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/certifications.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/land.js" defer></script>
+    <script src="js/globe.js" defer></script>
+    <script src="js/motion.js" defer></script>
+  </body>
+</html>

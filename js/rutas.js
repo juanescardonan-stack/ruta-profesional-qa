@@ -2,7 +2,7 @@
   const nav = document.querySelector(".routes");
   const selector = document.createElement("select");
   selector.setAttribute("aria-label", "Cambiar de ruta");
-  for (const link of nav.querySelectorAll("a")) {
+  for (const link of nav.querySelectorAll("a:not(.home-link)")) {
     const active = link.hasAttribute("aria-current");
     selector.add(new Option(link.textContent, link.href, active, active));
   }
@@ -15,3 +15,8 @@
   nav.append(selector);
   nav.classList.add("ready");
 })();
+
+// Record only the course slug. Each route still owns its progress.
+try {
+  localStorage.setItem("atlas-last", document.body.dataset.course || "qa");
+} catch {}

@@ -1,4 +1,8 @@
-# Rutas de aprendizaje en tecnología
+# Tech Atlas
+
+[El universo interactivo](index.html) conecta cinco rutas. Los planetas muestran el progreso de cada una. La vista de lista abre su portada y Mi progreso permite volver a la primera actividad pendiente. El total incluye las certificaciones de QA y las lecturas principales. El módulo de IA aplicada a QA y las credenciales opcionales de Ciberseguridad se registran por separado.
+
+## [Ruta Profesional QA](qa.html)
 
 Ruta profesional interactiva basada en el portafolio oficial de certificaciones ISTQB,
 con rueda SVG navegable, checklist persistente y acceso directo a los syllabi oficiales.
@@ -13,7 +17,7 @@ con rueda SVG navegable, checklist persistente y acceso directo a los syllabi of
 
 ## Sitio publicado
 
-[Ruta Profesional QA](https://juanescardonan-stack.github.io/ruta-profesional-qa/) · [Diseño de sistemas](https://juanescardonan-stack.github.io/ruta-profesional-qa/sistemas.html) · [Inteligencia artificial](https://juanescardonan-stack.github.io/ruta-profesional-qa/ia.html) · [DevOps](https://juanescardonan-stack.github.io/ruta-profesional-qa/devops.html) · [Ciberseguridad](https://juanescardonan-stack.github.io/ruta-profesional-qa/ciberseguridad.html)
+[Tech Atlas](https://juanescardonan-stack.github.io/ruta-profesional-qa/) · [Ruta Profesional QA](https://juanescardonan-stack.github.io/ruta-profesional-qa/qa.html) · [Diseño de sistemas](https://juanescardonan-stack.github.io/ruta-profesional-qa/sistemas.html) · [Inteligencia artificial](https://juanescardonan-stack.github.io/ruta-profesional-qa/ia.html) · [DevOps](https://juanescardonan-stack.github.io/ruta-profesional-qa/devops.html) · [Ciberseguridad](https://juanescardonan-stack.github.io/ruta-profesional-qa/ciberseguridad.html)
 
 ## Cómo funciona
 

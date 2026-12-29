@@ -3,7 +3,7 @@
 ## 1. Abrir el sitio
 
 1. Entra en la carpeta `Ruta Profesional QA`.
-2. Haz doble clic en `index.html`.
+2. Abre `index.html` para explorar Tech Atlas. Selecciona un planeta y pulsa «Explorar la ruta» o entra desde la lista de Rutas. «Inicio» regresa al universo. Para acceder directamente a QA abre `qa.html`.
 3. El sitio funciona directamente en Chrome o Edge. No necesita servidor, npm, instalación ni conexión para la interfaz.
 
 La conexión a internet es necesaria para los syllabi de QA y las fuentes externas. El cuaderno propio de Diseño de sistemas se puede abrir desde la carpeta local.
@@ -36,6 +36,7 @@ El progreso se guarda con `localStorage` en el navegador y equipo donde abriste 
 ```text
 Ruta Profesional QA/
 ├── index.html
+├── qa.html
 ├── sistemas.html
 ├── ia.html
 ├── ia-qa.html
@@ -130,7 +131,7 @@ Aunque algunos syllabi pueden autorizar su copia con atribución, este proyecto 
 3. Actualiza la fila correspondiente en `pdf-url-review/urls-pdfs.csv`.
 4. Repite los cambios de `version`, `pdfUrl`, `pageUrl` y `pdfFileName` en `js/certifications.js`.
 5. Confirma que el nuevo enlace siga siendo un PDF oficial de ISTQB.
-6. Abre `index.html` y prueba el segmento y el botón del PDF.
+6. Abre `qa.html` y prueba el segmento y el botón del PDF.
 
 No copies una URL desde una web distinta: este proyecto usa ISTQB como única fuente oficial.
 
@@ -142,7 +143,7 @@ La rueda y el checklist se generan desde `js/certifications.js`:
 2. Cambia todos sus campos y usa un `id` único sin espacios.
 3. Añade una fila equivalente a `pdf-url-review/urls-pdfs.csv`.
 4. Define `localPdf: null` para que el sitio use siempre la URL oficial.
-5. Recarga `index.html` y comprueba que el segmento, la casilla y el enlace correspondan a la misma certificación.
+5. Recarga `qa.html` y comprueba que el segmento, la casilla y el enlace correspondan a la misma certificación.
 
 El campo opcional `wheelWeight` da más ancho a un segmento de la rueda (por ejemplo, `2` ocupa el doble).
 
@@ -154,7 +155,7 @@ Si ISTQB cambia la cantidad de sectores, puede ser necesario ajustar los ángulo
 - **No aparece el checklist:** confirma que `js/certifications.js` y `js/app.js` sigan en `js/`.
 - **Un PDF oficial no abre:** revisa su fila en `pdf-url-review/urls-pdfs.csv`; ISTQB puede haber cambiado la URL.
 - **Un PDF no abre:** revisa su fila en `pdf-url-review/urls-pdfs.csv`; ISTQB puede haber actualizado la URL o el archivo.
-- **El progreso no se conserva:** evita modo privado y abre siempre el mismo `index.html` con el mismo navegador.
+- **El progreso no se conserva:** usa GitHub Pages para compartir el progreso entre páginas, evita modo privado y abre siempre el mismo `index.html` con el mismo navegador.
 - **Quieres mover la carpeta:** puedes hacerlo; después abre el nuevo `index.html`. El navegador puede tratar la nueva ruta como un sitio distinto y comenzar con progreso vacío.
 
 ## 10. Reconocimientos
