@@ -22,7 +22,7 @@
   ];
   const byId = id => routes.find(r => r.id === id);
   const total = routes.reduce((n,r) => n + r.items.length,0);
-  const world = r => `<span class="world"><img alt="" src="assets/atlas/${r.id}.webp"></span>`;
+  const world = r => `<span class="world"><img alt="" src="assets/atlas/${r.id}.png"></span>`;
   const bar = (done,n) => `<span class="bar" style="--value:${100*done/n}%"><i></i></span>`;
   function read(key) {
     try {return localStorage.getItem(key)} catch {return null}
@@ -79,7 +79,7 @@
     detail.innerHTML = `${world(r)}<h2 id="detail-title">${r.name}</h2><p>${r.description}</p>
       <small>${r.count} ${r.unit}</small>${bar(r.done,r.items.length)}
       <a class="action" href="${r.resume}">${!r.next?"Repasar":r.done?"Continuar":"Explorar"} la ruta ${icon("arrow")}</a>
-      <div class="chips"><small>Rutas relacionadas</small>${r.related.map(byId).map(other => `<a href="${other.url}"><img alt="" src="assets/atlas/${other.id}.webp">${other.name}</a>`).join("")}</div>`;
+      <div class="chips"><small>Rutas relacionadas</small>${r.related.map(byId).map(other => `<a href="${other.url}"><img alt="" src="assets/atlas/${other.id}.png">${other.name}</a>`).join("")}</div>`;
     modal.showModal();
   }
   $("#close").onclick = () => modal.close();
