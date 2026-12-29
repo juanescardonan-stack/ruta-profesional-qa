@@ -12,6 +12,8 @@ Desde la barra superior puedes cambiar a `sistemas.html`. Elige un nivel en la f
 
 En `ia.html` encontrarás la ruta general de inteligencia artificial y un laboratorio para ajustar una recta de regresión. El módulo opcional `ia-qa.html` tiene otro cuaderno y un simulador de alertas. Sus lecturas se guardan con las claves independientes `ruta-ia-v1` y `ruta-ia-qa-v1`. El progreso es local a cada navegador.
 
+En `devops.html` puedes seguir 18 prácticas de DevOps, Cloud y SRE. El progreso se guarda en `ruta-devops-v1`. Desde el simulador cambia el porcentaje de tráfico, la tasa de error de la versión candidata y el objetivo de éxito. Restaurar el ejemplo conserva tus lecturas.
+
 ## 2. Cómo funciona la ruta profesional QA
 
 - Pasa el cursor por cada certificación de la rueda para resaltarla y ver su código, versión y estado.
@@ -33,10 +35,12 @@ Ruta Profesional QA/
 ├── sistemas.html
 ├── ia.html
 ├── ia-qa.html
+├── devops.html
 ├── GUIA.md
 ├── css/
 │   ├── rutas.css
 │   ├── ia.css
+│   ├── devops.css
 │   ├── sistemas.css
 │   └── styles.css
 ├── js/
@@ -46,6 +50,9 @@ Ruta Profesional QA/
 │   ├── motion.js
 │   ├── circuito.js
 │   ├── curso.js
+│   ├── lecturas-devops.js
+│   ├── despliegue.js
+│   ├── infra.js
 │   ├── lecturas-ia.js
 │   ├── lecturas-qa-ia.js
 │   ├── niveles-ia.js
@@ -66,6 +73,7 @@ Ruta Profesional QA/
     ├── sistemas.pdf
     ├── ia.pdf
     ├── ia-qa.pdf
+    ├── devops.pdf
     ├── foundation/
     ├── core-advanced/
     ├── core-expert/

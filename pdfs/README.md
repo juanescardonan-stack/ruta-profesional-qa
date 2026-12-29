@@ -1,5 +1,7 @@
 # Acceso a PDFs
 
+El cuaderno `devops.pdf` incluye 18 ejercicios de DevOps, Cloud y SRE. Las lecturas 12 y 15 se complementan con el simulador de `../devops.html#laboratorio`.
+
 La ruta de QA abre sus syllabi directamente en `https://istqb.org/`. El archivo `sistemas.pdf` es un cuaderno propio de 18 páginas para la ruta de Diseño de sistemas. Los libros y las publicaciones externas permanecen en sus sitios de origen.
 
 Los cuadernos propios `ia.pdf` e `ia-qa.pdf` contienen la ruta general de Inteligencia artificial y el módulo opcional de QA respectivamente. Ambos tienen 18 páginas.

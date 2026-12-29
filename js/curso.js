@@ -1,14 +1,17 @@
 (() => {
   "use strict";
-  const ai = Boolean(window.rutaIA);
-  const extra = document.body.classList.contains("extra");
-  const items = window.rutaIA || window.rutaSistemas;
-  const course = ai && !extra ? "Inteligencia artificial" : ai ? "IA aplicada a QA" : "Diseño de sistemas";
-  const pdf = extra ? "pdfs/ia-qa.pdf" : ai ? "pdfs/ia.pdf" : "pdfs/sistemas.pdf";
   const $ = selector => document.querySelector(selector);
-  const names = ai && !extra ? ["Fundamentos", "Modelos y aprendizaje", "Aplicaciones y MLOps"] : ai ? ["Fundamentos de ML", "Modelos de lenguaje", "Agentes y MLOps"] : ["Fundamentos", "Escalabilidad", "Sistemas distribuidos"];
+  const definitions = {
+    sistemas: ["Diseño de sistemas", window.rutaSistemas, ["Fundamentos", "Escalabilidad", "Sistemas distribuidos"]],
+    ia: ["Inteligencia artificial", window.rutaIA, ["Fundamentos", "Modelos y aprendizaje", "Aplicaciones y MLOps"]],
+    "ia-qa": ["IA aplicada a QA", window.rutaIA, ["Fundamentos de ML", "Modelos de lenguaje", "Agentes y MLOps"]],
+    devops: ["DevOps, Cloud y SRE", window.rutaDevOps, ["Código y contenedores", "Nube y despliegues", "Fiabilidad y costes"]]
+  };
+  const slug = document.body.dataset.course;
+  const [course, items, names] = definitions[slug];
+  const pdf = `pdfs/${slug}.pdf`;
+  const key = `ruta-${slug}-v1`;
   const stages = ["Básico", "Intermedio", "Avanzado"];
-  const key = ai && !extra ? "ruta-ia-v1" : ai ? "ruta-ia-qa-v1" : "ruta-sistemas-v1";
   const perLevel = 6;
   const num = n => String(n).padStart(2, "0");
   const group = i => Math.floor(i / perLevel);
@@ -41,6 +44,7 @@
       <div class="topic"><h3><a target="_blank" rel="noopener" href="${pdf}#page=${i+1}">${item.title}</a></h3>
       <p>${item.question}</p>
       <details><summary>Ver ejercicio</summary><p>${item.task}</p>
+      ${["canario","slo"].includes(item.id) ? '<a href="#laboratorio">Simular un despliegue ↓</a>' : ""}
       ${item.id === "regresion" ? '<a href="#laboratorio">Explorar la recta de regresión ↓</a>' : ""}
       ${item.id === "metricas" ? '<a href="#laboratorio">Probar el simulador de alertas ↓</a>' : ""}
       ${vol ? `<a href="#biblioteca">Alex Xu · Vol. ${vol}, cap. ${chapter}</a>` : ""}</details></div>
