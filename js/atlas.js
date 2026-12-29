@@ -4,25 +4,25 @@
   const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
   const portfolio = window.ISTQB_PORTFOLIO.groups.flatMap(g => g.certifications);
   const routes = [
-    {id:"qa",name:"Ruta Profesional QA",color:"#73bcff",items:portfolio,
+    {id:"qa",name:"Ruta Profesional QA",color:"#00eaff",items:portfolio,
       description:"Recorre las certificaciones de ISTQB, desde los fundamentos de las pruebas hasta las especializaciones.",
       related:["ia","devops"],desktop:[12,41,1.12],mobile:[21,15,1.06]},
-    {id:"sistemas",name:"Diseño de sistemas",color:"#ffbf73",items:window.rutaSistemas,
+    {id:"sistemas",name:"Diseño de sistemas",color:"#f4ff00",items:window.rutaSistemas,
       description:"Diseña una plataforma de venta de entradas y aprende a escalarla con cachés, colas y sistemas distribuidos.",
       related:["devops","ciberseguridad"],desktop:[32,19,.88],mobile:[73,13,.85]},
-    {id:"ia",name:"Inteligencia artificial",color:"#c597ff",items:window.rutaIA,
+    {id:"ia",name:"Inteligencia artificial",color:"#ff68ee",items:window.rutaIA,
       description:"Descubre cómo aprenden los modelos, experimenta con una regresión y sigue el camino hasta la puesta en producción.",
       related:["qa","sistemas"],desktop:[38,72,1.04],mobile:[25,50,.97]},
-    {id:"devops",name:"DevOps",color:"#53f1cf",items:window.rutaDevOps,
+    {id:"devops",name:"DevOps",color:"#18ffaf",items:window.rutaDevOps,
       description:"Lleva una API desde el primer contenedor hasta la nube y ensaya un despliegue gradual con un presupuesto de error.",
       related:["sistemas","ciberseguridad"],desktop:[68,24,.94],mobile:[79,48,.9]},
-    {id:"ciberseguridad",name:"Ciberseguridad",color:"#ff7585",items:window.rutaCiberseguridad,
+    {id:"ciberseguridad",name:"Ciberseguridad",color:"#ff5278",items:window.rutaCiberseguridad,
       description:"Protege una tienda digital, reparte un presupuesto limitado y ensaya la recuperación del servicio tras un incidente.",
       related:["sistemas","devops"],desktop:[86,58,1.02],mobile:[51,77,1]}
   ];
   const byId = id => routes.find(r => r.id === id);
   const total = routes.reduce((n,r) => n + r.items.length,0);
-  const world = r => `<span class="world"><img alt="" src="assets/atlas/${r.id}.png"></span>`;
+  const world = r => `<span class="world"><img alt="" src="assets/atlas/${r.id}.png?v=neon"></span>`;
   const bar = (done,n) => `<span class="bar" style="--value:${100*done/n}%"><i></i></span>`;
   function read(key) {
     try {return localStorage.getItem(key)} catch {return null}
@@ -79,7 +79,7 @@
     detail.innerHTML = `${world(r)}<h2 id="detail-title">${r.name}</h2><p>${r.description}</p>
       <small>${r.count} ${r.unit}</small>${bar(r.done,r.items.length)}
       <a class="action" href="${r.resume}">${!r.next?"Repasar":r.done?"Continuar":"Explorar"} la ruta ${icon("arrow")}</a>
-      <div class="chips"><small>Rutas relacionadas</small>${r.related.map(byId).map(other => `<a href="${other.url}"><img alt="" src="assets/atlas/${other.id}.png">${other.name}</a>`).join("")}</div>`;
+      <div class="chips"><small>Rutas relacionadas</small>${r.related.map(byId).map(other => `<a href="${other.url}"><img alt="" src="assets/atlas/${other.id}.png?v=neon">${other.name}</a>`).join("")}</div>`;
     modal.showModal();
   }
   $("#close").onclick = () => modal.close();
