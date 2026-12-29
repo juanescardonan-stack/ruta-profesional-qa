@@ -3,7 +3,7 @@
 ## 1. Abrir el sitio
 
 1. Entra en la carpeta `Ruta Profesional QA`.
-2. Abre `index.html` para explorar Tech Atlas. Selecciona un planeta y pulsa «Explorar la ruta» o entra desde la lista de Rutas. «Inicio» regresa al universo. Para acceder directamente a QA abre `qa.html`.
+2. Abre `index.html` para explorar Tech Atlas. Selecciona un ícono y pulsa «Explorar la ruta» o entra desde la lista de Rutas. «Inicio» regresa al universo. Para acceder directamente a QA abre `qa.html`.
 3. El sitio funciona directamente en Chrome o Edge. No necesita servidor, npm, instalación ni conexión para la interfaz.
 
 La conexión a internet es necesaria para los syllabi de QA y las fuentes externas. El cuaderno propio de Diseño de sistemas se puede abrir desde la carpeta local.

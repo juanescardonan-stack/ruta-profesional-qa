@@ -1,6 +1,6 @@
 # Tech Atlas
 
-[El universo interactivo](index.html) conecta cinco rutas. Los planetas muestran el progreso de cada una. La vista de lista abre su portada y Mi progreso permite volver a la primera actividad pendiente. El total incluye las certificaciones de QA y las lecturas principales. El módulo de IA aplicada a QA y las credenciales opcionales de Ciberseguridad se registran por separado.
+[El universo interactivo](index.html) conecta cinco rutas. Los íconos de 8 bits muestran el progreso de cada una. La vista de lista abre su portada y Mi progreso permite volver a la primera actividad pendiente. El total incluye las certificaciones de QA y las lecturas principales. El módulo de IA aplicada a QA y las credenciales opcionales de Ciberseguridad se registran por separado.
 
 ## [Ruta Profesional QA](qa.html)
 

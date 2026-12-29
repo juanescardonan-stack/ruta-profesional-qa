@@ -4,25 +4,25 @@
   const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
   const portfolio = window.ISTQB_PORTFOLIO.groups.flatMap(g => g.certifications);
   const routes = [
-    {id:"qa",name:"Ruta Profesional QA",color:"#00eaff",items:portfolio,
+    {id:"qa",name:"Ruta Profesional QA",color:"#73bcff",items:portfolio,
       description:"Recorre las certificaciones de ISTQB, desde los fundamentos de las pruebas hasta las especializaciones.",
       related:["ia","devops"],desktop:[12,41,1.12],mobile:[21,15,1.06]},
-    {id:"sistemas",name:"Diseño de sistemas",color:"#f4ff00",items:window.rutaSistemas,
+    {id:"sistemas",name:"Diseño de sistemas",color:"#ffbf73",items:window.rutaSistemas,
       description:"Diseña una plataforma de venta de entradas y aprende a escalarla con cachés, colas y sistemas distribuidos.",
-      related:["devops","ciberseguridad"],desktop:[32,19,.88],mobile:[73,13,.85]},
-    {id:"ia",name:"Inteligencia artificial",color:"#ff68ee",items:window.rutaIA,
+      related:["devops","ciberseguridad"],desktop:[32,19,1],mobile:[73,13,.97]},
+    {id:"ia",name:"Inteligencia artificial",color:"#c597ff",items:window.rutaIA,
       description:"Descubre cómo aprenden los modelos, experimenta con una regresión y sigue el camino hasta la puesta en producción.",
       related:["qa","sistemas"],desktop:[38,72,1.04],mobile:[25,50,.97]},
-    {id:"devops",name:"DevOps",color:"#18ffaf",items:window.rutaDevOps,
+    {id:"devops",name:"DevOps",color:"#53f1cf",items:window.rutaDevOps,
       description:"Lleva una API desde el primer contenedor hasta la nube y ensaya un despliegue gradual con un presupuesto de error.",
-      related:["sistemas","ciberseguridad"],desktop:[68,24,.94],mobile:[79,48,.9]},
-    {id:"ciberseguridad",name:"Ciberseguridad",color:"#ff5278",items:window.rutaCiberseguridad,
+      related:["sistemas","ciberseguridad"],desktop:[68,24,1.08],mobile:[79,48,1.03]},
+    {id:"ciberseguridad",name:"Ciberseguridad",color:"#ff7585",items:window.rutaCiberseguridad,
       description:"Protege una tienda digital, reparte un presupuesto limitado y ensaya la recuperación del servicio tras un incidente.",
       related:["sistemas","devops"],desktop:[86,58,1.02],mobile:[51,77,1]}
   ];
   const byId = id => routes.find(r => r.id === id);
   const total = routes.reduce((n,r) => n + r.items.length,0);
-  const world = r => `<span class="world"><img alt="" src="assets/atlas/${r.id}.png?v=neon"></span>`;
+  const sprite = r => `<span class="sprite"><img alt="" src="assets/atlas/${r.id}.png?v=icons1"></span>`;
   const bar = (done,n) => `<span class="bar" style="--value:${100*done/n}%"><i></i></span>`;
   function read(key) {
     try {return localStorage.getItem(key)} catch {return null}
@@ -48,7 +48,7 @@
       `<a href="${resume.resume}">${icon("orbit")} Continuar · ${resume.name} ${icon("arrow")}</a>` :
       `<a href="#progreso">${icon("stats")} Progreso global ${bar(completed,total)}<small>${completed} / ${total}</small>${icon("arrow")}</a>`;
     routes.forEach(r => {
-      const node = $("#"+r.id+"-planet");
+      const node = $("#"+r.id+"-icon");
       node.style.setProperty("--arc", (r.done / r.items.length)*360+"deg");
       node.querySelector("small").innerHTML = bar(r.done,r.items.length) + r.count;
       node.setAttribute("aria-label",r.name+", "+r.done+" de "+r.items.length+" "+r.unit);
@@ -67,7 +67,7 @@
         <p>${progress ? "Tu avance se guarda en este navegador. Los módulos opcionales se cuentan aparte." : "Elige una ruta para explorar sus materiales y ejercicios."}</p></div>
         ${progress ? `<div class="summary">${icon("stats")}<b>${completed} / ${total}</b>${bar(completed,total)}<b>${Math.round(100*completed/total)}%</b></div>` : ""}
         ${routes.map(r => `<a class="row ${r.id}" style="--tint:${r.color}" href="${progress?r.resume:r.url}">
-          ${world(r)}<div><strong>${r.name}</strong><p>${progress ? (!r.next?"Completada · Repasar":(r.done?"Continuar":"Empezar")+" · "+(r.next.title||r.next.name)) : r.description}</p></div>
+          ${sprite(r)}<div><strong>${r.name}</strong><p>${progress ? (!r.next?"Completada · Repasar":(r.done?"Continuar":"Empezar")+" · "+(r.next.title||r.next.name)) : r.description}</p></div>
           <div class="meter"><small>${progress?r.count:r.items.length+" "+r.unit}</small>${bar(r.done,r.items.length)}</div>${icon("arrow")}</a>`).join("")}`;
     }
   }
@@ -76,35 +76,35 @@
     const detail = $("#detail");
     detail.className = r.id;
     detail.style.setProperty("--tint",r.color);
-    detail.innerHTML = `${world(r)}<h2 id="detail-title">${r.name}</h2><p>${r.description}</p>
+    detail.innerHTML = `${sprite(r)}<h2 id="detail-title">${r.name}</h2><p>${r.description}</p>
       <small>${r.count} ${r.unit}</small>${bar(r.done,r.items.length)}
       <a class="action" href="${r.resume}">${!r.next?"Repasar":r.done?"Continuar":"Explorar"} la ruta ${icon("arrow")}</a>
-      <div class="chips"><small>Rutas relacionadas</small>${r.related.map(byId).map(other => `<a href="${other.url}"><img alt="" src="assets/atlas/${other.id}.png?v=neon">${other.name}</a>`).join("")}</div>`;
+      <div class="chips"><small>Rutas relacionadas</small>${r.related.map(byId).map(other => `<a href="${other.url}"><img alt="" src="assets/atlas/${other.id}.png?v=icons1">${other.name}</a>`).join("")}</div>`;
     modal.showModal();
   }
   $("#close").onclick = () => modal.close();
   modal.onclick = e => {if(e.target === modal) modal.close()};
   for (const r of routes) {
     const el = document.createElement("button");
-    el.id = r.id+"-planet";
-    el.className = "planet "+r.id;
+    el.id = r.id+"-icon";
+    el.className = "route-icon "+r.id;
     el.setAttribute("aria-haspopup","dialog");
     el.style.cssText = `--tint:${r.color};--delay:-${routes.indexOf(r)*2.7}s`;
-    el.innerHTML = world(r)+`<span class="label">${r.name}<small></small></span>`;
+    el.innerHTML = sprite(r)+`<span class="label">${r.name}<small></small></span>`;
     el.onclick = () => show(r);
     const highlight = active => {
       for (const path of document.querySelectorAll(".link-"+r.id)) path.classList.toggle("active",active);
     };
     el.onpointerenter = el.onfocus = () => highlight(true);
     el.onpointerleave = el.onblur = () => highlight(false);
-    $("#planets").append(el);
+    $("#route-icons").append(el);
   }
   refresh();
   window.addEventListener("hashchange",() => {modal.close();refresh();scrollTo(0,0)});
   window.addEventListener("storage",refresh);
   window.addEventListener("pageshow",() => {modal.close();refresh()});
 
-  // Solve each ellipse through its planet after rotating into the orbital plane.
+  // Solve each ellipse through its icon after rotating into the orbital plane.
   const map = $(".map");
   function layout() {
     const w = map.clientWidth, h = map.clientHeight;
@@ -113,7 +113,7 @@
     const cy = parseFloat(getComputedStyle(map).getPropertyValue("--cy"));
     $(".orbits").innerHTML = routes.map((r,i) => {
       const [x,y,size] = narrow ? r.mobile : r.desktop;
-      const el = $("#"+r.id+"-planet");
+      const el = $("#"+r.id+"-icon");
       el.style.setProperty("--scale",size);
       el.style.setProperty("--x",x+"%");
       el.style.setProperty("--y",y+"%");
