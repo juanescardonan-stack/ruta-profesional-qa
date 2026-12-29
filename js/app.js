@@ -88,7 +88,7 @@
 
     drawSideWings();
     drawCertificationFan("core-expert", geometry.expertBandOuter, geometry.expertOuter, geometry.topStart, geometry.topEnd, {
-      fills: ["#CCD5D9", "#CCD5D9", "#CCD5D9", "#E2EBED", "#E2EBED"],
+      fills: ["#CCD5D9", "#E2EBED", "#E2EBED"],
       textColor: "#15747E",
       textRadius: 548,
       textMode: "tangential",
@@ -114,7 +114,7 @@
       geometry.specialistStart,
       geometry.specialistEnd,
       {
-        fills: ["#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF"],
+        fills: ["#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#A8B6CF", "#C2CDDF", "#C2CDDF", "#C2CDDF", "#C2CDDF"],
         textColor: "#2A478E",
         textRadius: 435,
         textMode: "radial",
@@ -200,11 +200,18 @@
 
   function drawCertificationFan(groupId, innerRadius, outerRadius, startAngle, endAngle, options) {
     const group = groupById.get(groupId);
-    const step = (endAngle - startAngle) / group.certifications.length;
+    // `wheelWeight` (opcional, 1 por defecto) permite que un segmento ocupe más ángulo.
+    const weightOf = (certification) => certification.wheelWeight || 1;
+    const totalWeight = group.certifications.reduce((sum, certification) => sum + weightOf(certification), 0);
+    const step = (endAngle - startAngle) / totalWeight;
+    let usedWeight = 0;
 
     group.certifications.forEach((certification, index) => {
-      const segmentStart = options.reverse ? endAngle - step * (index + 1) : startAngle + step * index;
-      const segmentEnd = options.reverse ? endAngle - step * index : segmentStart + step;
+      const offset = step * usedWeight;
+      const span = step * weightOf(certification);
+      usedWeight += weightOf(certification);
+      const segmentStart = options.reverse ? endAngle - offset - span : startAngle + offset;
+      const segmentEnd = segmentStart + span;
       const middleAngle = (segmentStart + segmentEnd) / 2;
       const fill = options.fills[index % options.fills.length];
       const separator = options.separator || "#FFFFFF";
@@ -539,10 +546,19 @@
     }
   }
 
+  let feedbackTimer;
   function setCompleted(certificationId, completed) {
     progress[certificationId] = completed;
     saveProgress();
     updateInterface();
+    const toast = document.querySelector(".progress-toast");
+    const count = document.querySelector("#completed-count").textContent;
+    toast.textContent = count === String(allCertifications.length)
+      ? "¡Ruta completada! · 100 %"
+      : `${count} de ${allCertifications.length} completadas · ${document.querySelector("#progress-percent").textContent}`;
+    toast.hidden = false;
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => { toast.hidden = true; }, 2100);
   }
 
   function updateInterface() {
@@ -565,6 +581,7 @@
     document.querySelector("#completed-count").textContent = completedCount;
     document.querySelector("#total-count").textContent = totalCount;
     document.querySelector("#progress-percent").textContent = `${percentage}%`;
+    document.querySelector("#dial-fill").setAttribute("stroke-dashoffset", 100 - percentage);
     const progressBar = document.querySelector("#overall-progress");
     progressBar.style.setProperty("--progress", `${percentage}%`);
     progressBar.setAttribute("aria-valuenow", String(percentage));
@@ -582,9 +599,18 @@
   }
 
   function bindGlobalControls() {
+    const zoom = document.querySelector(".wheel-zoom");
+    zoom.hidden = false;
+    zoom.addEventListener("click", () => {
+      const expanded = wheelStage.classList.toggle("expanded");
+      zoom.textContent = expanded ? "Ver rueda completa" : "Ampliar rueda";
+      wheelStage.scrollLeft = (wheelStage.scrollWidth - wheelStage.clientWidth) / 2;
+    });
+
     document.querySelector("#reset-progress").addEventListener("click", () => {
       const confirmed = window.confirm("¿Borrar todas las certificaciones marcadas? Esta acción reinicia el progreso guardado en este navegador.");
       if (!confirmed) return;
+      document.querySelector(".progress-toast").hidden = true;
       progress = Object.fromEntries(allCertifications.map((certification) => [certification.id, false]));
       saveProgress();
       updateInterface();
@@ -626,7 +652,7 @@
     let top = event.clientY - bounds.top + 18;
     if (left + tooltipWidth > bounds.width - 10) left = event.clientX - bounds.left - tooltipWidth - 18;
     if (top + tooltip.offsetHeight > bounds.height - 10) top = event.clientY - bounds.top - tooltip.offsetHeight - 18;
-    tooltip.style.left = `${Math.max(10, left)}px`;
+    tooltip.style.left = `${wheelStage.scrollLeft + Math.max(10, left)}px`;
     tooltip.style.top = `${Math.max(10, top)}px`;
     tooltip.style.transform = "none";
   }
@@ -652,6 +678,7 @@
   }
 
   function showStorageWarning() {
+    document.querySelector(".progress-card__hint").textContent = "Progreso disponible solo en esta sesión";
     const warning = document.querySelector("#storage-notice");
     warning.hidden = false;
   }

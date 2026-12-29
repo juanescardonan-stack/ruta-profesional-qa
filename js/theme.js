@@ -2,10 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "ruta-profesional-qa-theme-v1";
-  const THEME_COLOR = { light: "#143A61", dark: "#0b1e33" };
   const root = document.documentElement;
   const toggle = document.querySelector("#theme-toggle");
-  const meta = document.querySelector('meta[name="theme-color"]');
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function savedTheme() {
@@ -29,7 +27,6 @@
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     if (toggle) toggle.setAttribute("aria-checked", String(theme === "dark"));
-    if (meta) meta.setAttribute("content", THEME_COLOR[theme]);
   }
 
   function chooseTheme(theme) {
@@ -45,7 +42,22 @@
   applyTheme(currentTheme());
 
   toggle?.addEventListener("click", () => {
-    chooseTheme(currentTheme() === "dark" ? "light" : "dark");
+    const change = () => chooseTheme(currentTheme() === "dark" ? "light" : "dark");
+    if (!document.startViewTransition || root.classList.contains("still") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      change();
+      return;
+    }
+    const rect = toggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(change);
+    transition.ready.then(() => {
+      root.animate({
+        clipPath: [0, radius].map(r => `circle(${r}px at ${x}px ${y}px)`)
+      }, { duration: 580, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" });
+    }).catch(() => { /* La transición puede omitirse si la pestaña pierde visibilidad. */ });
   });
 
   // Si el usuario no eligió explícitamente, sigue los cambios del sistema operativo.

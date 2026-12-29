@@ -1,16 +1,16 @@
 /*
  * Catálogo verificado exclusivamente con fuentes oficiales de ISTQB.
- * Fecha de revisión: 2026-08-20.
+ * Fecha de revisión: 2026-12-29.
  *
  * Todas las certificaciones abren `pdfUrl` en istqb.org. No se conserva
  * ninguna copia local de los syllabi dentro de este proyecto.
  */
 
 window.ISTQB_PORTFOLIO = {
-  verifiedOn: "2026-08-20",
+  verifiedOn: "2026-12-29",
   officialPortfolioUrl: "https://istqb.org/what-we-do/",
   officialCertificationsUrl: "https://istqb.org/certifications/",
-  officialWheelUrl: "https://istqb.org/wp-content/uploads/2026/05/050526_Portfolio-Export-1.png",
+  officialWheelUrl: "https://istqb.org/wp-content/uploads/2026/11/istqb-portfolio-v3-7-balanced.png",
   groups: [
     {
       id: "foundation",
@@ -51,7 +51,7 @@ window.ISTQB_PORTFOLIO = {
           version: "v4.0",
           publishedYear: 2025,
           pageUrl: "https://istqb.org/certifications/certified-tester-advanced-level-test-analyst/",
-          pdfUrl: "https://istqb.org/wp-content/uploads/sdm-uploads/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf",
+          pdfUrl: "https://istqb.org/?download_id=5745&sdm_process_download=1",
           pdfFileName: "ISTQB_CTAL-TA_Syllabus_v4.0.pdf",
           localPdf: null,
           status: "Vigente",
@@ -127,49 +127,20 @@ window.ISTQB_PORTFOLIO = {
       darkColor: "#6fc5d2",
       certifications: [
         {
-          id: "ctel-tm-otm",
-          wheelLabel: "Operational Test Management",
-          wheelLines: ["Operational Test", "Management"],
-          name: "Expert Level Operational Test Management",
-          code: "CTEL-TM-OTM",
-          version: "v1.0 (2011)",
-          publishedYear: 2011,
-          pageUrl: "https://istqb.org/certifications/certified-tester-expert-level-test-management-operational-test-management-ctel-tm-otm/",
-          pdfUrl: "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CTEL-TM_Syllabus_v1.0_2011.pdf",
-          pdfFileName: "ISTQB_CTEL-TM_Syllabus_v1.0_2011.pdf",
+          id: "ctel-tm",
+          wheelLabel: "Test Management",
+          wheelLines: ["Test", "Management"],
+          wheelWeight: 2,
+          name: "Expert Level Test Management",
+          code: "CTEL-TM",
+          version: "v2.0",
+          publishedYear: 2026,
+          pageUrl: "https://istqb.org/certifications/certified-tester-expert-level-test-management/",
+          pdfUrl: "https://istqb.org/wp-content/uploads/2026/11/CTEL-TM-Expert-Level-Syllabus-Test-Management-V2.0-Release.pdf",
+          pdfFileName: "ISTQB_CTEL-TM_Syllabus_v2.0.pdf",
           localPdf: null,
-          status: "Vigente",
-          distribution: "Incluido: el syllabus autoriza copiar el documento completo con atribución."
-        },
-        {
-          id: "ctel-tm-sm",
-          wheelLabel: "Strategic Test Management",
-          wheelLines: ["Strategic Test", "Management"],
-          name: "Expert Level Strategic Test Management",
-          code: "CTEL-TM-SM",
-          version: "v1.0 (2011)",
-          publishedYear: 2011,
-          pageUrl: "https://istqb.org/certifications/certified-tester-expert-level-test-management-strategic-test-management-ctel-tm-sm/",
-          pdfUrl: "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CTEL-TM_Syllabus_v1.0_2011.pdf",
-          pdfFileName: "ISTQB_CTEL-TM_Syllabus_v1.0_2011.pdf",
-          localPdf: null,
-          status: "Vigente",
-          distribution: "Incluido: comparte syllabus con los tres módulos Expert Test Management."
-        },
-        {
-          id: "ctel-tm-mtt",
-          wheelLabel: "Managing the Test Team",
-          wheelLines: ["Managing the", "Test Team"],
-          name: "Expert Level Managing the Test Team",
-          code: "CTEL-TM-MTT",
-          version: "v1.0 (2011)",
-          publishedYear: 2011,
-          pageUrl: "https://istqb.org/certifications/certified-tester-expert-level-test-management-managing-the-test-team-ctel-tm-mtt/",
-          pdfUrl: "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CTEL-TM_Syllabus_v1.0_2011.pdf",
-          pdfFileName: "ISTQB_CTEL-TM_Syllabus_v1.0_2011.pdf",
-          localPdf: null,
-          status: "Vigente",
-          distribution: "Incluido: comparte syllabus con los tres módulos Expert Test Management."
+          status: "Vigente · actualizado en 2026",
+          distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
         },
         {
           id: "ctel-itp-atp",
@@ -235,7 +206,7 @@ window.ISTQB_PORTFOLIO = {
           pdfUrl: "https://istqb.org/?download_id=3532&sdm_process_download=1",
           pdfFileName: "ISTQB_CT-ATLaS_Syllabus_v2.0.pdf",
           localPdf: null,
-          status: "Vigente",
+          status: "En retiro · último día de exámenes: 31/12/2026",
           distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
         },
         {
@@ -274,7 +245,7 @@ window.ISTQB_PORTFOLIO = {
           version: "v1.0 (2019)",
           publishedYear: 2019,
           pageUrl: "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/",
-          pdfUrl: "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CT-MAT_Syllabus_v1.0_2019.pdf",
+          pdfUrl: "https://istqb.org/wp-content/uploads/2024/11/ISTQB-CT-MAT_Syllabus_v1.0_2019.pdf",
           pdfFileName: "ISTQB_CT-MAT_Syllabus_v1.0_2019.pdf",
           localPdf: null,
           status: "Vigente",
@@ -291,7 +262,7 @@ window.ISTQB_PORTFOLIO = {
           pdfUrl: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-MBT_-_Syllabus_Version_v1.1.pdf",
           pdfFileName: "ISTQB_CT-MBT_Syllabus_v1.1.pdf",
           localPdf: null,
-          status: "Vigente",
+          status: "En retiro · último día de exámenes: 31/12/2026",
           distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
         },
         {
@@ -329,7 +300,7 @@ window.ISTQB_PORTFOLIO = {
           code: "CT-AcT",
           version: "v1.0 (2019)",
           publishedYear: 2019,
-          pageUrl: "https://istqb.org/certifications/certified-tester-acceptance-testing-ct-act/",
+          pageUrl: "https://istqb.org/certifications/certified-tester-acceptance-testing/",
           pdfUrl: "https://istqb.org/?download_id=3585&sdm_process_download=1",
           pdfFileName: "ISTQB_CT-AcT_Syllabus_v1.0_2019.pdf",
           localPdf: null,
@@ -365,6 +336,21 @@ window.ISTQB_PORTFOLIO = {
           distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
         },
         {
+          id: "ct-sta",
+          wheelLabel: "Security Test Analyst",
+          wheelLines: ["Security", "Test Analyst"],
+          name: "Security Test Analyst",
+          code: "CT-STA",
+          version: "v1.0",
+          publishedYear: 2026,
+          pageUrl: "https://istqb.org/certifications/certified-tester-security-test-analyst/",
+          pdfUrl: "https://istqb.org/wp-content/uploads/2026/11/ISTQB_CT_STA_Syllabus_v1.0.pdf",
+          pdfFileName: "ISTQB_CT-STA_Syllabus_v1.0.pdf",
+          localPdf: null,
+          status: "Vigente · nuevo en 2026",
+          distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
+        },
+        {
           id: "ct-sec",
           wheelLabel: "Security",
           name: "Security Tester",
@@ -375,22 +361,37 @@ window.ISTQB_PORTFOLIO = {
           pdfUrl: "https://istqb.org/?download_id=3599&sdm_process_download=1",
           pdfFileName: "ISTQB_CT-SEC_Syllabus_v1.0_2016.pdf",
           localPdf: null,
-          status: "Vigente",
+          status: "En retiro · exámenes EN hasta 10/11/2027; otros idiomas hasta 10/05/2028",
           distribution: "Incluido: el syllabus autoriza copiar el documento completo con atribución."
+        },
+        {
+          id: "ct-dat",
+          wheelLabel: "Digital Accessibility",
+          wheelLines: ["Digital", "Accessibility"],
+          name: "Digital Accessibility Testing",
+          code: "CT-DAT",
+          version: "v1.0",
+          publishedYear: 2026,
+          pageUrl: "https://istqb.org/certifications/certified-tester-digital-accessibility-testing/",
+          pdfUrl: "https://istqb.org/wp-content/uploads/2026/11/ISTQB_CT-DAT_Syllabus_GA_v1.0.pdf",
+          pdfFileName: "ISTQB_CT-DAT_Syllabus_v1.0.pdf",
+          localPdf: null,
+          status: "Vigente · nuevo en 2026",
+          distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
         },
         {
           id: "ct-ut",
           wheelLabel: "Usability",
           name: "Usability Testing",
           code: "CT-UT",
-          version: "v1.0 (2018)",
-          publishedYear: 2018,
+          version: "v2.0",
+          publishedYear: 2026,
           pageUrl: "https://istqb.org/certifications/certified-tester-usability-testing-ct-ut/",
-          pdfUrl: "https://istqb.org/?download_id=3607&sdm_process_download=1",
-          pdfFileName: "ISTQB_CT-UT_Syllabus_v1.0_2018.pdf",
+          pdfUrl: "https://istqb.org/wp-content/uploads/2026/11/ISTQB_CT-UT_Syllabus_GA_v2.0.pdf",
+          pdfFileName: "ISTQB_CT-UT_Syllabus_v2.0.pdf",
           localPdf: null,
-          status: "Vigente",
-          distribution: "Incluido: el syllabus autoriza copiar el documento completo con atribución."
+          status: "Vigente · actualizado en 2026",
+          distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
         },
         {
           id: "ct-aut",
@@ -414,7 +415,7 @@ window.ISTQB_PORTFOLIO = {
           version: "v1.0",
           publishedYear: 2026,
           pageUrl: "https://istqb.org/certifications/certified-tester-finance-testing-ct-ft/",
-          pdfUrl: "https://istqb.org/wp-content/uploads/2026/05/ISTQB-CT-FT-Syllabus-Release-v1.0.pdf",
+          pdfUrl: "https://istqb.org/wp-content/uploads/2026/06/ISTQB-CT-FT-Syllabus-Release-v1.0.pdf",
           pdfFileName: "ISTQB_CT-FT_Syllabus_v1.0.pdf",
           localPdf: null,
           status: "Vigente · nuevo en 2026",
@@ -431,7 +432,7 @@ window.ISTQB_PORTFOLIO = {
           pdfUrl: "https://istqb.org/?download_id=3632&sdm_process_download=1",
           pdfFileName: "ISTQB_CT-GT_Syllabus_v1.0_2019.pdf",
           localPdf: null,
-          status: "Vigente",
+          status: "En retiro · último día de exámenes: 31/12/2026",
           distribution: "Incluido: el syllabus autoriza copiar el documento completo con atribución."
         },
         {
@@ -439,13 +440,13 @@ window.ISTQB_PORTFOLIO = {
           wheelLabel: "Gaming",
           name: "Game Testing",
           code: "CT-GaMe",
-          version: "v1.0.1",
-          publishedYear: 2022,
+          version: "v2.0",
+          publishedYear: 2026,
           pageUrl: "https://istqb.org/certifications/certified-tester-game-testing-ct-game/",
-          pdfUrl: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT_GaMe_Syllabus_v1.0.1_LtrKuyi.pdf",
-          pdfFileName: "ISTQB_CT-GaMe_Syllabus_v1.0.1.pdf",
+          pdfUrl: "https://istqb.org/wp-content/uploads/2026/11/ISTQB-CT-Game-Testing-Syllabus-v.2.0.pdf",
+          pdfFileName: "ISTQB_CT-GaMe_Syllabus_v2.0.pdf",
           localPdf: null,
-          status: "Vigente",
+          status: "Vigente · actualizado en 2026",
           distribution: "No incluido: requiere permiso escrito para redistribuir el documento completo."
         }
       ]

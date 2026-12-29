@@ -38,15 +38,23 @@ Valores usados en `clasificacion_licencia`:
 - CT-AI pasó a v2.0.
 - CT-GenAI pasó a v1.1.
 - Se incorporaron CT-QDO v1.0 (Quality in DevOps) y CT-FT v1.0 (Finance Testing).
+- En noviembre se incorporaron CT-STA v1.0 (Security Test Analyst) y CT-DAT v1.0 (Digital Accessibility Testing).
+- CT-UT y CT-GaMe pasaron a v2.0. Los exámenes de sus versiones 1.0 terminan el 10 de noviembre de 2027 en inglés y el 10 de mayo de 2028 en otros idiomas.
+- CTEL-TM v2.0 sustituyó a los tres módulos Expert de Test Management (OTM, SM y MTT), que se retiran en esas mismas fechas y ya no tienen fila en el CSV.
+- CT-SEC entró en retiro, también con esas fechas. La reemplazan CT-STE y CT-STA.
+- CT-MBT, CT-GT y CT-ATLaS se retiran el 1 de enero de 2027. Último día de exámenes: 31 de diciembre de 2026.
+- El enlace anterior del PDF de CTAL-TA dejó de funcionar (error 403) y se cambió por el de su ficha oficial. También se actualizaron el PDF de CT-FT y la ficha de CT-AcT.
 
 ## Fuentes oficiales de control
 
 - Portafolio: <https://istqb.org/what-we-do/>
 - Catálogo de certificaciones: <https://istqb.org/certifications/>
-- Rueda oficial publicada en mayo de 2026: <https://istqb.org/wp-content/uploads/2026/05/050526_Portfolio-Export-1.png>
+- Rueda oficial publicada en noviembre de 2026: <https://istqb.org/wp-content/uploads/2026/11/istqb-portfolio-v3-7-balanced.png>
+- Anuncio de certificaciones nuevas y actualizadas (10 de noviembre de 2026): <https://istqb.org/istqb-strengthens-its-global-certification-portfolio-with-five-new-and-updated-certifications/>
+- Anuncio de retiros (6 de noviembre de 2026): <https://istqb.org/istqb-announces-retirement-of-three-specialist-certifications-as-part-of-ongoing-portfolio-review/>
 - Tabla oficial de estructura de exámenes v1.17: <https://istqb.org/wp-content/uploads/2026/05/ISTQB_Exam-Structure-Tables_v1.17.pdf>
 - Transición Agile Tester: <https://istqb.org/help/agile-tester/>
 
-Última revisión completa: **20 de agosto de 2026**.
+Última revisión completa: **29 de diciembre de 2026**.
 
 > La clasificación de redistribución es una lectura práctica y conservadora de los avisos visibles, no asesoría legal.

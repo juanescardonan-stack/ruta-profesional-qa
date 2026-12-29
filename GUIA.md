@@ -6,7 +6,9 @@
 2. Haz doble clic en `index.html`.
 3. El sitio funciona directamente en Chrome o Edge. No necesita servidor, npm, instalación ni conexión para la interfaz.
 
-La conexión a internet es necesaria al abrir cualquier PDF, ya que todos se cargan directamente desde `istqb.org`.
+La conexión a internet es necesaria para los syllabi de QA y las fuentes externas. El cuaderno propio de Diseño de sistemas se puede abrir desde la carpeta local.
+
+Desde la barra superior puedes cambiar a `sistemas.html`. Elige un nivel en la figura, abre la guía de cada tema y marca su número al terminar el ejercicio. El botón Continuar busca la primera lectura pendiente. Reiniciar una ruta conserva el progreso de la otra.
 
 ## 2. Cómo funciona
 
@@ -26,10 +28,20 @@ El progreso se guarda con `localStorage` en el navegador y equipo donde abriste 
 ```text
 Ruta Profesional QA/
 ├── index.html
+├── sistemas.html
 ├── GUIA.md
 ├── css/
+│   ├── rutas.css
+│   ├── sistemas.css
 │   └── styles.css
 ├── js/
+│   ├── theme.js
+│   ├── globe.js
+│   ├── land.js
+│   ├── motion.js
+│   ├── circuito.js
+│   ├── lecturas.js
+│   ├── sistemas.js
 │   ├── certifications.js
 │   └── app.js
 ├── assets/
@@ -39,6 +51,7 @@ Ruta Profesional QA/
 │   └── urls-pdfs.csv
 └── pdfs/
     ├── README.md
+    ├── sistemas.pdf
     ├── foundation/
     ├── core-advanced/
     ├── core-expert/
@@ -51,21 +64,25 @@ La rueda está reconstruida como SVG generado por HTML/JavaScript. La imagen ori
 
 Toda la investigación se hizo únicamente con el sitio oficial `https://istqb.org/`.
 
-Fecha de verificación: **20 de agosto de 2026**.
+Fecha de verificación: **29 de diciembre de 2026**.
 
 Cambios importantes incorporados:
 
 - CTAL-AT v2.0, CT-AI v2.0, CT-GenAI v1.1, CT-QDO v1.0 y CT-FT v1.0.
 - CTAL-ATT aparece con una etiqueta de retiro: los exámenes en inglés se mantienen hasta el 6 de mayo de 2027 y los demás idiomas hasta el 6 de noviembre de 2027.
-- Los cinco hitos Expert comparten dos syllabi físicos: uno para Test Management y otro para Improving the Test Process.
+- El 10 de noviembre de 2026 ISTQB publicó CT-STA v1.0 (Security Test Analyst), CT-DAT v1.0 (Digital Accessibility Testing), CT-UT v2.0, CT-GaMe v2.0 y CTEL-TM v2.0.
+- CTEL-TM v2.0 es una sola certificación Expert de Test Management. Reemplaza en la rueda a los tres módulos anteriores (CTEL-TM-OTM, CTEL-TM-SM y CTEL-TM-MTT), cuyos exámenes en inglés terminan el 10 de noviembre de 2027 y en otros idiomas el 10 de mayo de 2028.
+- CT-SEC aparece en retiro, con esas mismas dos fechas. La reemplazan CT-STE y CT-STA.
+- CT-MBT, CT-GT y CT-ATLaS se retiran el 1 de enero de 2027, sin certificación sucesora. El último día para presentar sus exámenes es el 31 de diciembre de 2026.
+- Los dos hitos Expert de Improving the Test Process (CTEL-ITP-ATP y CTEL-ITP-ITPI) comparten un mismo syllabus.
 
 Revisa `pdf-url-review/urls-pdfs.csv` para ver la URL, fecha, estado y decisión de redistribución de cada certificación.
 
 ## 5. Acceso a los PDFs
 
-No se almacena ningún PDF en la carpeta del proyecto ni dentro del ZIP. Cada segmento de la rueda y cada botón de la lista abre directamente el syllabus oficial alojado en `istqb.org`.
+Cada segmento de la rueda y cada botón de la lista de QA abre directamente el syllabus oficial alojado en `istqb.org`.
 
-Por tanto, para ver un PDF necesitas conexión a internet. La carpeta `pdfs/` se conserva únicamente como referencia documental, sin archivos PDF.
+En Diseño de sistemas, los enlaces de las guías apuntan a `pdfs/sistemas.pdf#page=N`. Si el visor ignora el número de página, busca el número de la lectura en el cuaderno. Al modificar `js/lecturas.js`, conserva los identificadores para mantener el progreso y actualiza el PDF en el mismo orden.
 
 ## 6. Criterio de licencias
 
@@ -94,21 +111,11 @@ La rueda y el checklist se generan desde `js/certifications.js`:
 4. Define `localPdf: null` para que el sitio use siempre la URL oficial.
 5. Recarga `index.html` y comprueba que el segmento, la casilla y el enlace correspondan a la misma certificación.
 
+El campo opcional `wheelWeight` da más ancho a un segmento de la rueda (por ejemplo, `2` ocupa el doble).
+
 Si ISTQB cambia la cantidad de sectores, puede ser necesario ajustar los ángulos y radios en `js/app.js`.
 
-## 9. Crear el ZIP
-
-### Desde el Explorador de Windows
-
-1. Cierra el sitio si lo tienes abierto.
-2. Ve al Escritorio.
-3. Haz clic derecho sobre la carpeta `Ruta Profesional QA`.
-4. Elige `Comprimir en archivo ZIP` o `Enviar a > Carpeta comprimida (zip)`, según tu versión de Windows.
-5. Nombra el resultado `Ruta Profesional QA.zip`.
-
-No comprimas solamente los archivos sueltos: conserva la carpeta raíz y toda la estructura interna para que CSS, JavaScript y PDFs sigan funcionando.
-
-## 10. Solución de problemas
+## 9. Solución de problemas
 
 - **La rueda aparece sin estilo:** confirma que `css/styles.css` siga en su carpeta y que no cambiaste su nombre.
 - **No aparece el checklist:** confirma que `js/certifications.js` y `js/app.js` sigan en `js/`.
@@ -117,6 +124,6 @@ No comprimas solamente los archivos sueltos: conserva la carpeta raíz y toda la
 - **El progreso no se conserva:** evita modo privado y abre siempre el mismo `index.html` con el mismo navegador.
 - **Quieres mover la carpeta:** puedes hacerlo; después abre el nuevo `index.html`. El navegador puede tratar la nueva ruta como un sitio distinto y comenzar con progreso vacío.
 
-## 11. Reconocimientos
+## 10. Reconocimientos
 
 La estructura, nombres de certificación, syllabi y paleta de la rueda se basan en materiales oficiales de ISTQB. ISTQB® es una marca registrada de International Software Testing Qualifications Board. Este sitio es un recurso personal e independiente y no representa una afiliación oficial.
