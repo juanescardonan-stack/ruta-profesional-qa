@@ -14,6 +14,8 @@ En `ia.html` encontrarás la ruta general de inteligencia artificial y un labora
 
 En `devops.html` puedes seguir 18 prácticas de DevOps, Cloud y SRE. El progreso se guarda en `ruta-devops-v1`. Desde el simulador cambia el porcentaje de tráfico, la tasa de error de la versión candidata y el objetivo de éxito. Restaurar el ejemplo conserva tus lecturas.
 
+En `datos.html`, elige uno de los cuatro niveles y abre «Ver ejercicio» para consultar la muestra y la solución. Las prácticas 8 y 17 enlazan a los laboratorios. La práctica 24 incluye un CSV descargable. Las lecturas y las credenciales se guardan por separado en `ruta-datos-v1` y `ruta-datos-certificados-v1`.
+
 En `ciberseguridad.html` hay cuatro niveles de seis lecturas. El simulador de presupuesto muestra cómo cambia una puntuación ficticia de riesgo al combinar controles. El ensayo de recuperación compara la antigüedad del respaldo y el tiempo de recuperación con objetivos independientes. Las lecturas se guardan en `ruta-ciberseguridad-v1` y las credenciales en `ruta-ciberseguridad-certificados-v1`. Reiniciar las lecturas conserva las credenciales.
 
 En una pantalla pequeña, toca el nombre de la ruta en el encabezado para cambiar de sección.
@@ -41,12 +43,14 @@ Ruta Profesional QA/
 ├── ia.html
 ├── ia-qa.html
 ├── devops.html
+├── datos.html
 ├── ciberseguridad.html
 ├── GUIA.md
 ├── css/
 │   ├── rutas.css
 │   ├── ia.css
 │   ├── devops.css
+│   ├── datos.css
 │   ├── ciberseguridad.css
 │   ├── sistemas.css
 │   └── styles.css
@@ -58,6 +62,10 @@ Ruta Profesional QA/
 │   ├── circuito.js
 │   ├── curso.js
 │   ├── rutas.js
+│   ├── datos.js
+│   ├── pipeline.js
+│   ├── credenciales.js
+│   ├── lecturas-datos.js
 │   ├── lecturas-ciberseguridad.js
 │   ├── ciberseguridad.js
 │   ├── escudo.js
@@ -85,6 +93,7 @@ Ruta Profesional QA/
     ├── ia.pdf
     ├── ia-qa.pdf
     ├── devops.pdf
+    ├── datos.pdf
     ├── ciberseguridad.pdf
     ├── foundation/
     ├── core-advanced/

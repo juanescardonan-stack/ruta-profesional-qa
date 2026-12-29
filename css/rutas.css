@@ -23,7 +23,7 @@
 .source-bar .routes a:is([aria-current], :hover) { color: white; }
 .routes a:is([aria-current], :hover)::after { transform: scaleX(1); }
 .qa-source { display: block; margin-top: .65rem; font-size: .85rem; }
-@media (max-width: 1170px) {
+@media (max-width: 1320px) {
   .source-bar { gap: 10px; padding-block: 12px; }
   .routes { gap: 14px; font-size: .87rem; }
   .routes svg { display: none; }
@@ -32,7 +32,7 @@
   .theme-toggle { padding-right: 4px; }
 }
 .routes select { display:none; }
-@media (max-width: 830px) {
+@media (max-width: 1020px) {
   .source-bar { gap:6px; flex-wrap:wrap; }
   .routes { min-width:0; flex:1; flex-wrap:wrap; }
   .routes.ready { flex-wrap:nowrap; gap:9px; }
@@ -51,13 +51,11 @@
   .routes.ready svg { display:none; }
   .routes select {font-size:.82rem;}
 }
-@media (min-width:1171px) {
-  .routes {gap:clamp(16px,2vw,36px)}
+@media (min-width:1321px) {
+  .routes {gap:16px;font-size:.88rem}
 }
-@media (min-width:831px) and (max-width:950px) {
-  .routes {font-size:.79rem; gap:10px}
-}
-@media (max-width:830px) {
+
+@media (max-width:1020px) {
   .routes.ready .home-link {display:block;font-size:.85rem}
   .routes.ready svg {display:none}
 }

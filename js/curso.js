@@ -2,6 +2,7 @@
   "use strict";
   const $ = selector => document.querySelector(selector);
   const definitions = {
+    datos: ["Ingeniería de Datos", window.rutaDatos, ["SQL y formatos", "Cargas y modelos", "Procesamiento", "Datos en producción"]],
     sistemas: ["Diseño de sistemas", window.rutaSistemas, ["Fundamentos", "Escalabilidad", "Sistemas distribuidos"]],
     ia: ["Inteligencia artificial", window.rutaIA, ["Fundamentos", "Modelos y aprendizaje", "Aplicaciones y MLOps"]],
     "ia-qa": ["IA aplicada a QA", window.rutaIA, ["Fundamentos de ML", "Modelos de lenguaje", "Agentes y MLOps"]],
@@ -13,7 +14,7 @@
   const pdf = `pdfs/${slug}.pdf`;
   const key = `ruta-${slug}-v1`;
   const stages = ["Básico", "Intermedio", "Avanzado"];
-  if (names.length === 4) stages.push("Gestión");
+  if (names.length === 4) stages.push(slug === "datos" ? "Profesional" : "Gestión");
   const lastLevel = names.length - 1;
   const perLevel = items.length / names.length;
   if (!$("#levels").children.length) {
@@ -53,6 +54,8 @@
       <div class="topic"><h3><a target="_blank" rel="noopener" href="${pdf}#page=${i+1}">${item.title}</a></h3>
       <p>${item.question}</p>
       <details><summary>Ver ejercicio</summary><p>${item.task}</p>
+      ${item.id === "incremental" ? '<a href="#reintentos">Probar los reintentos ↓</a>' : ""}
+      ${item.id === "flujo" ? '<a href="#demora">Simular el cierre ↓</a>' : ""}
       ${item.id === "riesgo" ? '<a href="#presupuesto">Distribuir el presupuesto ↓</a>' : ""}
       ${item.id === "continuidad" ? '<a href="#ensayo">Ensayar la recuperación ↓</a>' : ""}
       ${["canario","slo"].includes(item.id) ? '<a href="#laboratorio">Simular un despliegue ↓</a>' : ""}
@@ -65,6 +68,28 @@
   }).join("");
 
   const cards = [...document.querySelectorAll("#lessons article")];
+  if (slug === "datos") {
+    // Keep the examples readable in mobile viewers that ignore PDF page anchors.
+    cards.forEach((card,i) => {
+      const item = items[i];
+      const exercise = card.querySelector("details");
+      const sample = document.createElement("pre");
+      sample.textContent = item.sample;
+      exercise.querySelector("p").before(sample);
+      if (item.id === "proyecto") {
+        const csv = document.createElement("a");
+        csv.href = "assets/pedidos.csv";
+        csv.download = "pedidos.csv";
+        csv.textContent = "Descargar pedidos.csv ↓";
+        exercise.append(csv);
+      }
+      const solution = document.createElement("details");
+      solution.innerHTML = "<summary>Comprobar solución</summary><pre></pre><p></p>";
+      solution.querySelector("pre").textContent = item.answer;
+      solution.querySelector("p").textContent = item.check;
+      exercise.append(solution);
+    });
+  }
   function update() {
     cards.forEach((card, i) => {
       const checked = done.has(items[i].id);

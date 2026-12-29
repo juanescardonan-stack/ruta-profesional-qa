@@ -12,13 +12,16 @@
       related:["devops","ciberseguridad"],desktop:[32,19,1],mobile:[73,13,.97]},
     {id:"ia",name:"Inteligencia artificial",color:"#c597ff",items:window.rutaIA,
       description:"Descubre cómo aprenden los modelos, experimenta con una regresión y sigue el camino hasta la puesta en producción.",
-      related:["qa","sistemas"],desktop:[38,72,1.04],mobile:[25,50,.97]},
+      related:["qa","datos"],desktop:[36,72,1.04],mobile:[25,50,.97]},
     {id:"devops",name:"DevOps",color:"#53f1cf",items:window.rutaDevOps,
       description:"Lleva una API desde el primer contenedor hasta la nube y ensaya un despliegue gradual con un presupuesto de error.",
-      related:["sistemas","ciberseguridad"],desktop:[68,24,1.08],mobile:[79,48,1.03]},
+      related:["sistemas","ciberseguridad"],desktop:[68,19,1.08],mobile:[79,48,1.03]},
     {id:"ciberseguridad",name:"Ciberseguridad",color:"#ff7585",items:window.rutaCiberseguridad,
       description:"Protege una tienda digital, reparte un presupuesto limitado y ensaya la recuperación del servicio tras un incidente.",
-      related:["sistemas","devops"],desktop:[86,58,1.02],mobile:[51,77,1]}
+      related:["sistemas","devops"],desktop:[87,50,1.02],mobile:[24,78,1]},
+    {id:"datos",name:"Ingeniería de Datos",color:"#ffdf58",items:window.rutaDatos,
+      description:"Convierte pedidos en un informe fiable con SQL y Python. Practica cargas incrementales, eventos tardíos y recuperación de datos.",
+      related:["sistemas","ia"],desktop:[63,72,1.03],mobile:[75,78,1.04]}
   ];
   const byId = id => routes.find(r => r.id === id);
   const total = routes.reduce((n,r) => n + r.items.length,0);
@@ -120,7 +123,7 @@
       const deg = narrow ? 17 : -8;
       const a = deg*Math.PI/180;
       const dx = (x-50)*w/100, dy = (y-cy)*h/100;
-      const ratio = narrow ? 1.15 : [.37,.48,.54,.64,.41][i]*h/w*2;
+      const ratio = narrow ? 1.15 : [.37,.48,.54,.64,.41,.49][i]*h/w*2;
       const rx = Math.hypot(dx*Math.cos(a)+dy*Math.sin(a),(dy*Math.cos(a)-dx*Math.sin(a))/ratio);
       const ellipse = `cx="${w/2}" cy="${h*cy/100}" rx="${rx}" ry="${rx*ratio}" transform="rotate(${deg} ${w/2} ${h*cy/100})"`;
       return `<ellipse ${ellipse}/><ellipse class="track" ${ellipse} pathLength="100" style="--tint:${r.color};animation-duration:${24+i*6}s;animation-delay:-${i*11+4}s"/>`;

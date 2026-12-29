@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060817">
-  <meta name="description" content="Explora cinco rutas de aprendizaje en tecnología, descubre sus recursos y retoma tu progreso en Tech Atlas.">
+  <meta name="description" content="Explora seis rutas de aprendizaje en tecnología, descubre sus recursos y retoma tu progreso en Tech Atlas.">
   <title>Tech Atlas · Universo de aprendizaje</title>
   <script>
     if (/^#(rueda|checklist|cert-|grupo-|career-wheel|overall-progress|reset-progress)/.test(location.hash))
@@ -13,7 +13,7 @@
       if (localStorage.getItem("ruta-profesional-qa-motion") === "paused") document.documentElement.className = "still";
     } catch {}
   </script>
-  <link rel="stylesheet" href="css/atlas.css?v=entry2">
+  <link rel="stylesheet" href="css/atlas.css?v=datos1">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -58,7 +58,7 @@
       <div class="dock"></div>
     </section>
     <section id="panel" hidden></section>
-    <noscript><a href="qa.html">QA</a> · <a href="sistemas.html">Diseño de sistemas</a> · <a href="ia.html">Inteligencia artificial</a> · <a href="devops.html">DevOps</a> · <a href="ciberseguridad.html">Ciberseguridad</a></noscript>
+    <noscript><a href="qa.html">QA</a> · <a href="sistemas.html">Diseño de sistemas</a> · <a href="ia.html">Inteligencia artificial</a> · <a href="devops.html">DevOps</a> · <a href="ciberseguridad.html">Ciberseguridad</a> · <a href="datos.html">Ingeniería de Datos</a></noscript>
   </main>
   <dialog aria-labelledby="detail-title">
     <button class="circle" id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -69,6 +69,7 @@
   <script src="js/lecturas-ia.js"></script>
   <script src="js/lecturas-devops.js"></script>
   <script src="js/lecturas-ciberseguridad.js"></script>
-  <script src="js/atlas.js?v=icons48"></script>
+  <script src="js/lecturas-datos.js"></script>
+  <script src="js/atlas.js?v=datos1"></script>
 </body>
 </html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende ingeniería de datos con SQL, Python, Kafka y Spark en 24 prácticas, dos laboratorios y un proyecto de ventas.">
+    <meta name="theme-color" content="#140f0a">
+    <title>Ingeniería de Datos · Ruta de aprendizaje</title>
+    <script>
+      // Aplica el tema antes del primer pintado para evitar el destello del tema claro.
+      (function () {
+        var KEY = "ruta-profesional-qa-theme-v1";
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (error) { /* almacenamiento bloqueado */ }
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/rutas.css?v=8">
+    <link rel="stylesheet" href="css/sistemas.css">
+    <link rel="stylesheet" href="css/datos.css">
+  </head>
+  <body data-course="datos" class="systems data">
+    <a class="skip-link" href="#ruta">Saltar a las lecturas</a>
+
+    <header class="site-header">
+
+      <div class="header-inner">
+        <div class="source-bar">
+          <nav class="routes" aria-label="Rutas de aprendizaje">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 23L18 32L33 23" stroke="#f07c34"/>
+              <path d="M3 17L18 26L33 17" stroke="#ffbd44"/>
+              <path d="M3 11L18 20L33 11L18 3Z" stroke="#fff7be"/>
+            </svg>
+            <a href="index.html" class="home-link">Inicio</a>
+            <a href="qa.html">Ruta Profesional QA</a>
+            <a href="sistemas.html">Diseño de sistemas</a>
+            <a href="ia.html">Inteligencia artificial</a>
+            <a href="devops.html">DevOps</a>
+            <a href="ciberseguridad.html">Ciberseguridad</a>
+            <a href="datos.html" aria-current="page">Ingeniería de Datos</a>
+          </nav>
+          <div class="source-bar__meta">
+            <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
+              <span class="theme-toggle__track" aria-hidden="true">
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                </svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                </svg>
+                <span class="theme-toggle__thumb"></span>
+              </span>
+              <span class="theme-toggle__text">Modo oscuro</span>
+            </button>
+            <button class="motion-toggle" type="button" aria-label="Pausar animaciones" title="Pausar animaciones" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/>
+                <path class="play" d="M4 1l10 7-10 7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="intro">
+          <div>
+            <p class="tag">Cuatro niveles · 24 lecturas</p>
+            <h1>Ingeniería <em>de Datos.</em></h1>
+            <p class="summary">Convierte los pedidos de una tienda en un informe de ventas fiable. Aprende a consultar, procesar y validar datos, desde un CSV hasta un flujo de eventos en tiempo real.</p>
+            <div class="actions">
+              <a id="resume" href="#ruta">Empezar la ruta ↓</a>
+              <a href="pdfs/datos.pdf" target="_blank" rel="noopener">Cuaderno PDF ↗</a>
+            </div>
+            <div class="shortcuts"><a href="#reintentos">Laboratorios ↓</a><a href="#credenciales">Certificaciones ↓</a></div>
+            <div class="meter"><progress max="24" value="0" aria-label="Lecturas completadas"></progress><span id="count" aria-live="polite">0 de 24</span></div>
+          </div>
+          <figure>
+            <canvas id="pipeline" width="256" height="178" aria-hidden="true"></canvas>
+            <div id="levels" aria-label="Progreso por nivel"></div>
+            <figcaption>Elige un nivel. Cada nivel completado enciende un conducto.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <main class="section-inner" id="ruta">
+      <div class="course-head">
+        <h2>Ruta de aprendizaje</h2>
+        <button type="button" id="reset" disabled>Reiniciar progreso</button>
+      </div>
+      <p id="storage" role="status">El avance se guarda en este navegador. Marca cada lectura cuando resuelvas el ejercicio.</p>
+      <noscript>Activa JavaScript para usar el mapa o abre el cuaderno PDF de la portada.</noscript>
+      <div id="switcher" role="group" aria-label="Elegir nivel"></div>
+      <section id="lessons" aria-label="Lecturas del nivel"></section>
+      <a href="#ruta" id="next"></a>
+      <section class="practice" id="reintentos" aria-labelledby="replay-title">
+        <p class="tag">Laboratorio 01 · Carga incremental</p>
+        <h2 id="replay-title">Un lote, dos intentos</h2>
+        <p>El primer lote se confirmó, pero se perdió la respuesta. Vuelve a enviarlo. Después llega una corrección para A. El objetivo es conservar dos pedidos y sumar 70 € aunque repitas los mensajes.</p>
+        <div class="experiment">
+          <div>
+            <label for="mode">Cómo guardar los pedidos</label>
+            <select id="mode"><option value="append">Añadir todas las filas</option><option value="ignore">Omitir identificadores conocidos</option><option value="update">Aplicar solo versiones más recientes</option></select>
+            <p>El lote original contiene A por 40 € y B por 25 €. Cambia de estrategia para volver a procesar el mismo historial. Puedes hacer hasta cinco reenvíos por ensayo.</p>
+            <button id="retry">Reenviar lote</button>
+            <button id="fix">Corregir A a 45 €</button>
+            <button id="restart">Reiniciar</button>
+          </div>
+          <div class="report" aria-live="polite">
+            <strong id="total"></strong>
+            <div id="ledger"></div>
+            <p id="verdict"></p>
+          </div>
+        </div>
+        <a href="#incremental">Repasar cargas incrementales ↑</a>
+      </section>
+      <section class="practice" id="demora" aria-labelledby="late-title">
+        <p class="tag">Laboratorio 02 · Eventos tardíos</p>
+        <h2 id="late-title">¿Cuándo cierras la ventana?</h2>
+        <p>El informe recoge ventas desde las 10:00 hasta antes de las 10:05. Esperar mejora la cobertura, pero el informe debe salir a más tardar a las 10:09. Intenta incluir al menos 90 € de los 100 € vendidos.</p>
+        <div class="experiment">
+          <div class="inputs">
+            <label for="delay">Espera tras las 10:05 <output for="delay"></output></label>
+            <input id="delay" type="range" min="0" max="10" value="2">
+            <p>En este modelo, un pago entra si llega antes o en el minuto de cierre. Los demás pasan a conciliación. Es una regla fija de negocio, distinta de la marca de agua de Spark.</p>
+          </div>
+          <div class="report" aria-live="polite"><strong id="window-total"></strong><div id="events"></div><p id="deadline"></p></div>
+        </div>
+        <a href="#ventanas">Repasar tiempo de evento ↑</a>
+      </section>
+      <section class="practice" id="credenciales" aria-labelledby="cert-title">
+        <p class="tag">Itinerario opcional</p>
+        <h2 id="cert-title">Certificaciones profesionales</h2>
+        <p>Consulta los temarios y requisitos oficiales. Marca las certificaciones que ya obtuviste. Este registro es independiente de las lecturas.</p>
+        <div class="credentials">
+          <div><label><input type="checkbox" value="aws"> AWS</label><span>Data Engineer – Associate</span><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+          <div><label><input type="checkbox" value="google"> Google Cloud</label><span>Professional Data Engineer</span><a href="https://cloud.google.com/learn/certification/data-engineer" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+          <div><label><input type="checkbox" value="fabric"> Microsoft</label><span>Fabric Data Engineer Associate</span><a href="https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+          <div><label><input type="checkbox" value="databricks"> Databricks</label><span>Data Engineer Associate</span><a href="https://www.databricks.com/learn/certification/data-engineer-associate" target="_blank" rel="noopener">Ficha oficial ↗</a></div>
+        </div>
+        <p id="earned" role="status"></p>
+      </section>
+      <footer>Cuaderno propio en español · Fuentes externas en español e inglés con sus respectivas licencias. <a href="#top">Volver arriba ↑</a></footer>
+    </main>
+    <div class="milestone" role="status" hidden></div>
+    <script src="js/rutas.js?v=6" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/lecturas-datos.js" defer></script>
+    <script src="js/datos.js?v=2" defer></script>
+    <script src="js/credenciales.js" defer></script>
+    <script src="js/curso.js?v=6" defer></script>
+    <script src="js/pipeline.js" defer></script>
+  </body>
+</html>
